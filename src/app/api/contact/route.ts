@@ -78,9 +78,11 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("Contact form error:", err);
+    const message = err instanceof Error ? err.message : String(err);
+    console.error("Contact form error:", message);
+    // TODO: remove debug detail before final release
     return NextResponse.json(
-      { error: "Nepodařilo se odeslat zprávu. Zkuste to prosím znovu." },
+      { error: message },
       { status: 500 }
     );
   }
