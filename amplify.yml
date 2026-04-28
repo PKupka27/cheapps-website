@@ -9,8 +9,8 @@ frontend:
       commands:
         - yarn build
   artifacts:
-    # Static export outputs to the "out" directory
-    baseDirectory: out
+    # SSR build outputs to .next — Amplify reads required-server-files.json from here
+    baseDirectory: .next
     files:
       - '**/*'
   cache:
