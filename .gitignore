@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Yarn
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+
+# OS
+.DS_Store
