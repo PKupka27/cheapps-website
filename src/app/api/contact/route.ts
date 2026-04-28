@@ -26,9 +26,9 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(process.env.RESEND_API_KEY);
 
     await resend.emails.send({
-      // Change to "noreply@cheapapps.cz" after verifying domain in Resend
+      // Change to "noreply@cheapps.cz" after verifying domain in Resend
       from: "CheapApps <onboarding@resend.dev>",
-      to: ["info@cheapapps.cz"],
+      to: ["info@cheapps.cz"],
       replyTo: email,
       subject: `[CheapApps] ${subject || (isCs ? "Nová zpráva" : "New message")} — ${name}`,
       html: `

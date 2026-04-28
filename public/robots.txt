@@ -3,5 +3,5 @@ Allow: /
 Disallow: /_next/
 Disallow: /api/
 
-Sitemap: https://cheapapps.cz/sitemap.xml
-Host: https://cheapapps.cz
+Sitemap: https://cheapps.cz/sitemap.xml
+Host: https://cheapps.cz

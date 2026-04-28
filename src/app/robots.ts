@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/_next/", "/api/"],
       },
     ],
-    sitemap: "https://cheapapps.cz/sitemap.xml",
-    host: "https://cheapapps.cz",
+    sitemap: "https://cheapps.cz/sitemap.xml",
+    host: "https://cheapps.cz",
   };
 }

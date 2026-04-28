@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = "https://cheapapps.cz";
+const baseUrl = "https://cheapps.cz";
 // Fixed date — update this when content changes
 const lastModified = new Date("2026-04-28");
 

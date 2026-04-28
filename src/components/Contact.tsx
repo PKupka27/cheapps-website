@@ -77,10 +77,10 @@ export default function Contact({ t, locale }: ContactProps) {
                 {t.contact.emailLabel}
               </div>
               <a
-                href="mailto:info@cheapapps.cz"
+                href="mailto:info@cheapps.cz"
                 className="font-semibold text-gray-900 hover:text-brand-600 transition-colors"
               >
-                info@cheapapps.cz
+                info@cheapps.cz
               </a>
             </div>
 

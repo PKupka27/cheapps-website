@@ -85,8 +85,8 @@ export default function Footer({ t }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="mailto:info@cheapapps.cz" className="text-sm text-gray-400 hover:text-white transition-colors">
-                  info@cheapapps.cz
+                <a href="mailto:info@cheapps.cz" className="text-sm text-gray-400 hover:text-white transition-colors">
+                  info@cheapps.cz
                 </a>
               </li>
             </ul>

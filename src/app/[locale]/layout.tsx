@@ -36,14 +36,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     // metadataBase is required for resolving relative OG image URLs
-    metadataBase: new URL("https://cheapapps.cz"),
+    metadataBase: new URL("https://cheapps.cz"),
     title: {
       default: title,
       template: "%s | CheapApps",
     },
     description,
     keywords,
-    authors: [{ name: "CheapApps", url: "https://cheapapps.cz" }],
+    authors: [{ name: "CheapApps", url: "https://cheapps.cz" }],
     creator: "CheapApps",
     publisher: "CheapApps",
     robots: {
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       locale: isCs ? "cs_CZ" : "en_US",
       alternateLocale: isCs ? ["en_US"] : ["cs_CZ"],
-      url: `https://cheapapps.cz/${locale}`,
+      url: `https://cheapps.cz/${locale}`,
       siteName: "CheapApps",
       title,
       description,
@@ -74,11 +74,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     // Proper BCP-47 hreflang tags including x-default
     alternates: {
-      canonical: `https://cheapapps.cz/${locale}`,
+      canonical: `https://cheapps.cz/${locale}`,
       languages: {
-        "cs-CZ": "https://cheapapps.cz/cs",
-        "en-US": "https://cheapapps.cz/en",
-        "x-default": "https://cheapapps.cz/cs",
+        "cs-CZ": "https://cheapps.cz/cs",
+        "en-US": "https://cheapps.cz/en",
+        "x-default": "https://cheapps.cz/cs",
       },
     },
   };
@@ -102,8 +102,8 @@ export default async function LocaleLayout({ children, params }: Props) {
                 locale === "cs"
                   ? "Vývoj webových a mobilních aplikací, AI integrace, GEO/AEO optimalizace a vzdělávání v programování. Cenově přívětivé digitální služby v okolí Mělníka a Prahy."
                   : "Web and mobile app development, AI integration, GEO/AEO optimisation, and programming education. Affordable digital services near Mělník and Prague.",
-              url: "https://cheapapps.cz",
-              email: "info@cheapapps.cz",
+              url: "https://cheapps.cz",
+              email: "info@cheapps.cz",
               telephone: "+420732579117",
               priceRange: "Kč",
               openingHours: "Mo-Fr 09:00-18:00",
@@ -127,7 +127,7 @@ export default async function LocaleLayout({ children, params }: Props) {
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: "+420732579117",
-                email: "info@cheapapps.cz",
+                email: "info@cheapps.cz",
                 contactType: "customer service",
                 availableLanguage: ["Czech", "English"],
               },
