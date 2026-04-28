@@ -27,7 +27,7 @@ export default async function Home({ params }: Props) {
         <Education t={t} />
         <Faq t={t} />
         <Locations t={t} />
-        <Contact t={t} />
+        <Contact t={t} locale={locale} />
       </main>
       <Footer t={t} />
     </>
