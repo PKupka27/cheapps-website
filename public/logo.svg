@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#3d4554">
-  <!-- i — dot -->
-  <circle cx="14" cy="24" r="8"/>
-  <!-- i — stem -->
-  <rect x="10.5" y="34" width="7" height="28" rx="3"/>
-  <!-- i — notched ↓ arrowhead (left wing + right wing; stem fills the notch) -->
-  <path d="M10.5 62 L4 62 L14 84 Z"/>
-  <path d="M17.5 62 L24 62 L14 84 Z"/>
-  <!-- C — pac-man body with transparent eye (evenodd) -->
-  <path fill-rule="evenodd" d="M64 50 L93 34 A33 33 0 1 0 93 66 Z M64.5 32 A6.5 6.5 0 1 0 51.5 32 A6.5 6.5 0 1 0 64.5 32 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- white background with rounded corners (looks clean in browser tabs and bookmarks) -->
+  <rect width="100" height="100" rx="18" fill="#ffffff"/>
+  <g fill="#000000">
+    <!-- i — dot -->
+    <circle cx="14" cy="24" r="8"/>
+    <!-- i — stem -->
+    <rect x="10.5" y="34" width="7" height="28" rx="3"/>
+    <!-- i — notched ↓ arrowhead -->
+    <path d="M10.5 62 L4 62 L14 84 Z"/>
+    <path d="M17.5 62 L24 62 L14 84 Z"/>
+    <!-- C — pac-man with transparent eye (evenodd) -->
+    <path fill-rule="evenodd" d="M64 50 L93 34 A33 33 0 1 0 93 66 Z M64.5 32 A6.5 6.5 0 1 0 51.5 32 A6.5 6.5 0 1 0 64.5 32 Z"/>
+  </g>
 </svg>

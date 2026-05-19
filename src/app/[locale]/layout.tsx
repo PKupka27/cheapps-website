@@ -91,8 +91,8 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} className={inter.variable}>
       <head>
         <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-        <link rel="icon" href="/logo.png" type="image/png" sizes="any" />
-        <link rel="apple-touch-icon" href="/logo.png" />
+        <link rel="icon" href="/logo-bw.png" type="image/png" sizes="32x32" />
+        <link rel="apple-touch-icon" href="/logo-bw.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
