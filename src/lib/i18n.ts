@@ -12,23 +12,23 @@ export const translations = {
       contact: "Kontakt",
     },
     hero: {
-      badge: "Vývoj · AI · Vzdělávání",
+      badge: "Vývoj softwaru · AI · Vzdělávání",
       title: "Digitální řešení\npro váš úspěch",
-      slogan: "Cheap Apps — cenově přívětivé aplikace a weby bez kompromisů v kvalitě.",
+      slogan: "Cheap Apps — cenově přívětivé softwarové řešení a weby bez kompromisů v kvalitě.",
       subtitle:
-        "Vyvíjíme moderní webové a mobilní aplikace, integrujeme AI a vzděláváme programátory budoucnosti – pro firmy, školy i jednotlivce v okolí Mělníka, Štětí, Roudnice nad Labem a Prahy.",
+        "Vyvíjíme software a moderní webové i mobilní aplikace, integrujeme AI a vzděláváme programátory budoucnosti – pro firmy, školy i jednotlivce v okolí Mělníka, Štětí, Roudnice nad Labem a Prahy.",
       cta: "Zjistit více",
       ctaContact: "Kontaktujte nás",
     },
     services: {
       title: "Co nabízíme",
       subtitle:
-        "Komplexní digitální služby od vývoje po vzdělávání – vše pod jednou střechou.",
+        "Komplexní softwarové a digitální služby od vývoje po vzdělávání – vše pod jednou střechou.",
       items: [
         {
           icon: "globe",
-          title: "Webové aplikace",
-          desc: "Moderní, rychlé a bezpečné weby a webové aplikace postavené na nejnovějších technologiích (React, Next.js, Angular).",
+          title: "Webový software a aplikace",
+          desc: "Moderní, rychlé a bezpečné weby a webové aplikace postavené na nejnovějších technologiích (React, Next.js, Angular). Software na míru přesně pro vaše potřeby.",
         },
         {
           icon: "smartphone",
@@ -37,8 +37,8 @@ export const translations = {
         },
         {
           icon: "refresh",
-          title: "Modernizace systémů",
-          desc: "Převedeme vaše zastaralé weby a aplikace na moderní technologie – rychleji, bezpečněji a s lepší uživatelskou zkušeností. Specializujeme se na převod WordPressu do moderních frameworků (Next.js, React) – vyšší výkon, bezpečnost a žádné pluginy.",
+          title: "Modernizace softwaru a systémů",
+          desc: "Převedeme váš zastaralý software, weby a aplikace na moderní technologie – rychleji, bezpečněji a s lepší uživatelskou zkušeností. Specializujeme se na převod WordPressu do moderních frameworků (Next.js, React) – vyšší výkon, bezpečnost a žádné pluginy.",
         },
         {
           icon: "cpu",
@@ -64,11 +64,11 @@ export const translations = {
     },
     whyUs: {
       title: "Proč CheapApps?",
-      subtitle: "Jsme lokální partner s globálním přehledem.",
+      subtitle: "Jsme lokální partner na vývoj softwaru s globálním přehledem.",
       items: [
         {
           title: "Lokální dostupnost",
-          desc: "Jsme blízko vás – Mělník, Štětí, Roudnice nad Labem i Praha. Osobní přístup a rychlá reakce.",
+          desc: "Jsme blízko vás – Mělník, Štětí, Roudnice nad Labem i Praha. Lokální firma na vývoj softwaru s osobním přístupem a rychlou reakcí.",
         },
         {
           title: "Přijatelné ceny",
@@ -127,7 +127,7 @@ export const translations = {
       items: [
         {
           city: "Mělník",
-          desc: "Hlavní sídlo. Schůzky, workshopy a osobní konzultace.",
+          desc: "Hlavní sídlo. Vývoj softwaru, schůzky, workshopy a osobní konzultace.",
         },
         {
           city: "Štětí",
@@ -196,10 +196,14 @@ export const translations = {
           q: "Pracujete i pro malé firmy a živnostníky z okolí Mělníka?",
           a: "Rozhodně ano. Velká část našich klientů jsou právě malé firmy, živnostníci a místní podnikatelé z Mělníka, Štětí, Roudnice nad Labem a okolí. Jsme dostupní osobně i online a vždy se snažíme najít řešení, které odpovídá reálnému rozpočtu malého byznysu.",
         },
+        {
+          q: "Hledám firmu na vývoj softwaru v Mělníku – co nabízíte?",
+          a: "CheapApps je lokální firma zaměřená na vývoj softwaru a aplikací se sídlem v Mělníku. Navrhujeme a vyvíjíme software na míru: webové aplikace, mobilní aplikace, firemní systémy a softwarová řešení pro malé i střední firmy. Pracujeme osobně v okolí Mělníka, Štětí, Roudnice nad Labem i vzdáleně po celé ČR. Kontaktujte nás pro bezplatnou konzultaci.",
+        },
       ],
     },
     footer: {
-      tagline: "Cheap Apps — cenově přívětivé aplikace a weby bez kompromisů v kvalitě.",
+      tagline: "Cheap Apps — cenově přívětivé softwarové řešení a weby bez kompromisů v kvalitě.",
       services: "Služby",
       education: "Vzdělávání",
       company: "Společnost",

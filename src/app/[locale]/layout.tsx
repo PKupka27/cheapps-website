@@ -23,16 +23,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isCs = locale === "cs";
 
   const title = isCs
-    ? "CheapApps | Vývoj aplikací, AI & vzdělávání | Mělník"
-    : "CheapApps | App Development, AI & Education | Prague";
+    ? "CheapApps | Vývoj softwaru & aplikací, AI & vzdělávání | Mělník"
+    : "CheapApps | Software & App Development, AI & Education | Prague";
 
   const description = isCs
-    ? "CheapApps nabízí vývoj webových a mobilních aplikací, modernizaci systémů, integraci AI a kurzy programování. Působíme v Mělníku, Štětí, Roudnici nad Labem a Praze."
-    : "CheapApps offers web and mobile app development, system modernisation, AI integration, and programming courses. Based in Mělník, Štětí, Roudnice nad Labem, and Prague.";
+    ? "CheapApps nabízí vývoj softwaru a aplikací na míru, webové a mobilní aplikace, modernizaci systémů, integraci AI a kurzy programování. Působíme v Mělníku, Štětí, Roudnici nad Labem a Praze."
+    : "CheapApps offers custom software and app development, web and mobile applications, system modernisation, AI integration, and programming courses. Based in Mělník, Štětí, Roudnice nad Labem, and Prague.";
 
   const keywords = isCs
-    ? "vývoj aplikací, webové aplikace, mobilní aplikace, AI integrace, kurzy programování, Mělník, Štětí, Roudnice nad Labem, Praha, modernizace webu, vývoj webu, digitalizace"
-    : "app development, web applications, mobile apps, AI integration, programming courses, Mělník, Štětí, Roudnice nad Labem, Prague, website modernization, digitalization";
+    ? "vývoj softwaru, software na míru, softwarové řešení, vývoj aplikací, webové aplikace, mobilní aplikace, AI integrace, kurzy programování, Mělník, Štětí, Roudnice nad Labem, Praha, modernizace webu, vývoj webu, digitalizace, software mělník"
+    : "software development, custom software, app development, web applications, mobile apps, AI integration, programming courses, Mělník, Štětí, Roudnice nad Labem, Prague, website modernization, digitalization";
 
   return {
     // metadataBase is required for resolving relative OG image URLs
@@ -90,7 +90,8 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} className={inter.variable}>
       <head>
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/logo.png" type="image/png" sizes="any" />
+        <link rel="apple-touch-icon" href="/logo.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -100,8 +101,8 @@ export default async function LocaleLayout({ children, params }: Props) {
               name: "CheapApps",
               description:
                 locale === "cs"
-                  ? "Vývoj webových a mobilních aplikací, AI integrace, GEO/AEO optimalizace a vzdělávání v programování. Cenově přívětivé digitální služby v okolí Mělníka a Prahy."
-                  : "Web and mobile app development, AI integration, GEO/AEO optimisation, and programming education. Affordable digital services near Mělník and Prague.",
+                  ? "Vývoj softwaru a aplikací na míru, webové a mobilní aplikace, AI integrace, GEO/AEO optimalizace a vzdělávání v programování. Cenově přívětivé softwarové řešení v okolí Mělníka a Prahy."
+                  : "Custom software and app development, web and mobile applications, AI integration, GEO/AEO optimisation, and programming education. Affordable software solutions near Mělník and Prague.",
               url: "https://cheapps.cz",
               email: "info@cheapps.cz",
               telephone: "+420732579117",
@@ -135,6 +136,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                 "@type": "OfferCatalog",
                 name: locale === "cs" ? "Digitální služby CheapApps" : "CheapApps Digital Services",
                 itemListElement: [
+                  { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Vývoj softwaru na míru" : "Custom Software Development" } },
                   { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Vývoj webových aplikací" : "Web Application Development" } },
                   { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Vývoj mobilních aplikací" : "Mobile App Development" } },
                   { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Modernizace systémů a převod WordPressu do Next.js / React" : "System Modernisation & WordPress to Next.js / React Migration" } },
