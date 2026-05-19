@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import type { Translations } from "@/lib/i18n";
-import CheappsLogo from "./CheappsLogo";
 
 interface NavbarProps {
   t: Translations;
@@ -53,9 +52,12 @@ export default function Navbar({ t, locale }: NavbarProps) {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         {/* Logo */}
         <Link href="/" aria-label="iCheapps — úvod">
-          <CheappsLogo
-            className={`transition-colors duration-300 ${
-              scrolled ? "text-gray-800" : "text-white"
+          {/* Transparent PNG logo — invert makes it white on the dark hero */}
+          <img
+            src="/cheapps-logo.png"
+            alt="iCheapps"
+            className={`h-8 w-auto transition-all duration-300 ${
+              scrolled ? "" : "invert"
             }`}
           />
         </Link>

@@ -1,5 +1,4 @@
 import type { Translations } from "@/lib/i18n";
-import CheappsLogo from "./CheappsLogo";
 import CheappsCredit from "./CheappsCredit";
 
 interface FooterProps {
@@ -16,7 +15,12 @@ export default function Footer({ t }: FooterProps) {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <div className="mb-3">
-              <CheappsLogo className="text-white" />
+              {/* Transparent PNG — invert makes black marks white on dark footer */}
+              <img
+                src="/cheapps-logo.png"
+                alt="iCheapps"
+                className="h-7 w-auto invert"
+              />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">{t.footer.tagline}</p>
             <p className="text-gray-500 text-xs mt-3">
