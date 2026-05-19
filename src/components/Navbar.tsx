@@ -52,7 +52,6 @@ export default function Navbar({ t, locale }: NavbarProps) {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         {/* Logo */}
         <Link href="/" aria-label="iCheapps — úvod">
-          {/* Transparent PNG logo — invert makes it white on the dark hero */}
           <img
             src="/cheapps-logo.png"
             alt="iCheapps"
@@ -60,6 +59,7 @@ export default function Navbar({ t, locale }: NavbarProps) {
               scrolled ? "" : "invert"
             }`}
           />
+          <span className="sr-only">iCheapps</span>
         </Link>
 
         {/* Desktop nav */}
