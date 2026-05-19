@@ -1,4 +1,6 @@
 import type { Translations } from "@/lib/i18n";
+import CheappsLogo from "./CheappsLogo";
+import CheappsCredit from "./CheappsCredit";
 
 interface FooterProps {
   t: Translations;
@@ -13,11 +15,8 @@ export default function Footer({ t }: FooterProps) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-2 font-bold text-xl mb-3">
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white text-sm font-black">
-                C
-              </span>
-              Cheap<span className="text-brand-400">Apps</span>
+            <div className="mb-3">
+              <CheappsLogo className="text-white" />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">{t.footer.tagline}</p>
             <p className="text-gray-500 text-xs mt-3">
@@ -97,7 +96,8 @@ export default function Footer({ t }: FooterProps) {
           <p className="text-gray-500 text-sm">
             © {year} CheapApps. {t.footer.rights}
           </p>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <CheappsCredit variant="dark" />
             <a href="#" className="text-sm text-gray-500 hover:text-white transition-colors">
               {t.footer.privacy}
             </a>

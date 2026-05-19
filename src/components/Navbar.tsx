@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import type { Translations } from "@/lib/i18n";
+import CheappsLogo from "./CheappsLogo";
 
 interface NavbarProps {
   t: Translations;
@@ -51,34 +52,12 @@ export default function Navbar({ t, locale }: NavbarProps) {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-1" aria-label="iCheapps">
-          {/* iC mark: person-arrow "i" + pac-man "C" */}
-          <svg
-            viewBox="0 0 54 36"
-            xmlns="http://www.w3.org/2000/svg"
-            className={`h-8 w-auto transition-colors ${scrolled ? "text-gray-800" : "text-white"}`}
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            {/* i — dot */}
-            <circle cx="7" cy="4" r="3.5" />
-            {/* i — stem */}
-            <rect x="5.5" y="9" width="3" height="16" rx="1.5" />
-            {/* i — downward arrowhead */}
-            <path d="M2 24 L12 24 L7 33 Z" />
-            {/* C — pac-man body with eye hole (evenodd cuts the eye out transparently) */}
-            <path
-              fillRule="evenodd"
-              d="M36 18 L50 10 A16 16 0 1 0 50 26 Z M35 11 A3 3 0 1 0 29 11 A3 3 0 1 0 35 11 Z"
-            />
-          </svg>
-          <span
-            className={`text-xl font-bold tracking-tight transition-colors ${
+        <Link href="/" aria-label="iCheapps — úvod">
+          <CheappsLogo
+            className={`transition-colors duration-300 ${
               scrolled ? "text-gray-800" : "text-white"
             }`}
-          >
-            heapps
-          </span>
+          />
         </Link>
 
         {/* Desktop nav */}
