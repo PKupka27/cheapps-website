@@ -56,20 +56,20 @@ export default function CheappsLogo({ className = "", size = "md" }: Props) {
         className={`${s.svg} w-auto`}
         aria-hidden="true"
       >
-        {/* ── 1/i : dot ── */}
-        <circle cx="9" cy="5.5" r="3.8" />
+        {/* ── i : dot ── */}
+        <circle cx="9" cy="5" r="4" />
 
-        {/* ── 1/i : left serif ── short horizontal stroke going LEFT from the stem top,
-             making the shape read as the digit "1" rather than a symmetric "i" or "↕" */}
-        <rect x="3" y="11.5" width="7.5" height="2.5" rx="1.2" />
+        {/* ── i : stem ── */}
+        <rect x="7.5" y="11" width="3" height="11" rx="1.5" />
 
-        {/* ── 1/i : stem ── overlaps with the serif rect above; together they form ⌐ */}
-        <rect x="7.5" y="11.5" width="3" height="14" rx="0" />
-
-        {/* ── 1/i : narrow downward arrowhead ──
-             Base is only 5 units wide (vs. 10 in the old design).
-             Only points DOWN — not symmetric/double-sided.  */}
-        <path d="M6.5 24.5 L11.5 24.5 L9 32.5 Z" />
+        {/* ── i : notched ↓ arrowhead ──
+             Two separate wing-triangles that flank the stem base.
+             The stem (x 7.5–10.5) fills in the natural notch between them,
+             producing the classic ↓ arrow symbol — matching the PNG logo exactly.
+             Left wing  : base x 4.5–7.5  at y=22, tip (9,32)
+             Right wing : base x 10.5–13.5 at y=22, tip (9,32)          */}
+        <path d="M7.5 22 L4.5 22 L9 32 Z" />
+        <path d="M10.5 22 L13.5 22 L9 32 Z" />
 
         {/* ── C : pac-man body with eye hole (evenodd) ── */}
         <path

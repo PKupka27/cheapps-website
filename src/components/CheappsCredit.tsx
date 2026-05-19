@@ -67,13 +67,12 @@ export default function CheappsCredit({ variant = "light" }: Props) {
         aria-hidden="true"
       >
         {/* dot */}
-        <circle cx="9" cy="5.5" r="3.8" />
-        {/* left serif — asymmetric, reads as digit "1" */}
-        <rect x="3" y="11.5" width="7.5" height="2.5" rx="1.2" />
+        <circle cx="9" cy="5" r="4" />
         {/* stem */}
-        <rect x="7.5" y="11.5" width="3" height="14" rx="0" />
-        {/* narrow downward arrow — points down only, not symmetric */}
-        <path d="M6.5 24.5 L11.5 24.5 L9 32.5 Z" />
+        <rect x="7.5" y="11" width="3" height="11" rx="1.5" />
+        {/* notched ↓ arrowhead: two wings — stem fills the notch between them */}
+        <path d="M7.5 22 L4.5 22 L9 32 Z" />
+        <path d="M10.5 22 L13.5 22 L9 32 Z" />
         {/* pac-man C with eye hole */}
         <path
           fillRule="evenodd"
