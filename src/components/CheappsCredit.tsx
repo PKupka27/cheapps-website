@@ -66,17 +66,17 @@ export default function CheappsCredit({ variant = "light" }: Props) {
         ].join(" ")}
         aria-hidden="true"
       >
-        {/* dot */}
-        <circle cx="9" cy="5" r="4" />
-        {/* stem */}
-        <rect x="7.5" y="11" width="3" height="11" rx="1.5" />
-        {/* notched ↓ arrowhead: two wings — stem fills the notch between them */}
-        <path d="M7.5 22 L4.5 22 L9 32 Z" />
-        <path d="M10.5 22 L13.5 22 L9 32 Z" />
-        {/* pac-man C with eye hole */}
+        {/* i — dot */}
+        <circle cx="14" cy="24" r="8" />
+        {/* i — stem */}
+        <rect x="10.5" y="34" width="7" height="28" rx="3" />
+        {/* i — notched ↓ arrowhead */}
+        <path d="M10.5 62 L4 62 L14 84 Z" />
+        <path d="M17.5 62 L24 62 L14 84 Z" />
+        {/* C — pac-man with transparent eye (evenodd) */}
         <path
           fillRule="evenodd"
-          d="M32 18 L45.2 11 A15 15 0 1 0 45.2 25 Z M31.5 11.5 A3 3 0 1 0 25.5 11.5 A3 3 0 1 0 31.5 11.5 Z"
+          d="M64 50 L93 34 A33 33 0 1 0 93 66 Z M64.5 32 A6.5 6.5 0 1 0 51.5 32 A6.5 6.5 0 1 0 64.5 32 Z"
         />
       </svg>
 
