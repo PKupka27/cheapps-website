@@ -66,9 +66,15 @@ export default function CheappsCredit({ variant = "light" }: Props) {
         ].join(" ")}
         aria-hidden="true"
       >
-        <circle cx="9" cy="6" r="4" />
-        <rect x="7.5" y="12" width="3" height="13" rx="1.5" />
-        <path d="M4 24 L14 24 L9 33 Z" />
+        {/* dot */}
+        <circle cx="9" cy="5.5" r="3.8" />
+        {/* left serif — asymmetric, reads as digit "1" */}
+        <rect x="3" y="11.5" width="7.5" height="2.5" rx="1.2" />
+        {/* stem */}
+        <rect x="7.5" y="11.5" width="3" height="14" rx="0" />
+        {/* narrow downward arrow — points down only, not symmetric */}
+        <path d="M6.5 24.5 L11.5 24.5 L9 32.5 Z" />
+        {/* pac-man C with eye hole */}
         <path
           fillRule="evenodd"
           d="M32 18 L45.2 11 A15 15 0 1 0 45.2 25 Z M31.5 11.5 A3 3 0 1 0 25.5 11.5 A3 3 0 1 0 31.5 11.5 Z"
