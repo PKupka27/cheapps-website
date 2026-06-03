@@ -47,26 +47,30 @@ export default function WhyUs({ t }: WhyUsProps) {
                 Development · AI · Education
               </div>
 
-              {/* Mini stats */}
-              <div className="space-y-4">
-                {[
-                  { label: "Web & Mobile", pct: 90 },
-                  { label: "AI Integration", pct: 80 },
-                  { label: "Education", pct: 85 },
-                ].map((bar) => (
-                  <div key={bar.label}>
-                    <div className="flex justify-between text-sm mb-1">
-                      <span>{bar.label}</span>
-                      <span className="text-brand-200">{bar.pct}%</span>
-                    </div>
-                    <div className="h-2 bg-white/20 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-accent-400 to-brand-300 rounded-full"
-                        style={{ width: `${bar.pct}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+              {/* Tech stack */}
+              <div>
+                <div className="text-xs text-brand-200 font-semibold uppercase tracking-widest mb-3">
+                  Tech stack
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Java Spring Boot",
+                    "Next.js",
+                    "React",
+                    "Angular",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "GraphQL",
+                    "AWS Cloud",
+                  ].map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-full bg-white/15 text-white text-xs font-medium"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               {/* Locations badge */}

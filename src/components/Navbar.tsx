@@ -25,16 +25,14 @@ export default function Navbar({ t, locale }: NavbarProps) {
   const otherLocale = locale === "cs" ? "en" : "cs";
 
   function switchLocale() {
-    // Replace the locale segment at the start of the path: /cs/... → /en/...
-    const newPath = pathname.replace(/^\/(cs|en)/, `/${otherLocale}`);
-    // Persist preference in a cookie so the middleware remembers it
     document.cookie = `locale=${otherLocale};path=/;max-age=31536000;SameSite=Lax`;
-    router.push(newPath);
+    router.push(otherLocale === "cs" ? "/" : `/?lang=${otherLocale}`);
     router.refresh();
   }
 
   const navLinks = [
     { href: "#services", label: t.nav.services },
+    { href: "#portfolio", label: t.nav.portfolio },
     { href: "#education", label: t.nav.education },
     { href: "#about", label: t.nav.about },
     { href: "#faq", label: t.nav.faqNav },

@@ -50,7 +50,7 @@ export default function Hero({ t, locale }: HeroProps) {
         style={{ animationDelay: "1s" }}
       />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-20 sm:pt-0">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white/80 text-sm font-medium mb-8 backdrop-blur-sm">
           <span className="w-1.5 h-1.5 rounded-full bg-accent-400 animate-pulse" />
@@ -115,11 +115,6 @@ export default function Hero({ t, locale }: HeroProps) {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40">
-        <span className="text-xs uppercase tracking-widest">Scroll</span>
-        <div className="w-0.5 h-8 bg-gradient-to-b from-white/30 to-transparent animate-bounce" />
-      </div>
     </section>
   );
 }

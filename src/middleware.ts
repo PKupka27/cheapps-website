@@ -3,12 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 const locales = ["cs", "en"];
 const defaultLocale = "cs";
 
-function getLocale(request: NextRequest): string {
-  // Check cookie first
+function detectLocale(request: NextRequest, langParam: string | null): string {
+  if (langParam && locales.includes(langParam)) return langParam;
+
   const cookieLocale = request.cookies.get("locale")?.value;
   if (cookieLocale && locales.includes(cookieLocale)) return cookieLocale;
 
-  // Then Accept-Language
   const acceptLanguage = request.headers.get("accept-language") ?? "";
   const preferred = acceptLanguage.split(",")[0].split("-")[0].trim();
   if (locales.includes(preferred)) return preferred;
@@ -17,9 +17,9 @@ function getLocale(request: NextRequest): string {
 }
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
 
-  // Skip internal paths
+  // Skip internal paths and static files
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
@@ -29,17 +29,22 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Check if locale already in path
-  const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
-  );
+  const langParam = searchParams.get("lang");
+  const locale = detectLocale(request, langParam);
+  const cookieLocale = request.cookies.get("locale")?.value;
 
-  if (pathnameHasLocale) return NextResponse.next();
+  const response = NextResponse.next();
 
-  // Redirect to locale path
-  const locale = getLocale(request);
-  const newUrl = new URL(`/${locale}${pathname}`, request.url);
-  return NextResponse.redirect(newUrl);
+  // Persist detected locale in cookie
+  if (locale !== cookieLocale) {
+    response.cookies.set("locale", locale, {
+      path: "/",
+      maxAge: 31536000,
+      sameSite: "lax",
+    });
+  }
+
+  return response;
 }
 
 export const config = {

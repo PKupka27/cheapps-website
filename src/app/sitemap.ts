@@ -2,19 +2,18 @@ import type { MetadataRoute } from "next";
 
 const baseUrl = "https://cheapps.cz";
 // Fixed date — update this when content changes
-const lastModified = new Date("2026-04-28");
+const lastModified = new Date("2026-06-03");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    // x-default points to the primary (Czech) version
     {
-      url: `${baseUrl}/cs`,
+      url: `${baseUrl}/`,
       lastModified,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: `${baseUrl}/en`,
+      url: `${baseUrl}/?lang=en`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,

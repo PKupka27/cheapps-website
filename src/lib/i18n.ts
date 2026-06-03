@@ -5,6 +5,7 @@ export const translations = {
   cs: {
     nav: {
       services: "Služby",
+      portfolio: "Projekty",
       education: "Vzdělávání",
       about: "O nás",
       faqNav: "FAQ",
@@ -28,17 +29,22 @@ export const translations = {
         {
           icon: "globe",
           title: "Webový software a aplikace",
-          desc: "Moderní, rychlé a bezpečné weby a webové aplikace postavené na nejnovějších technologiích (React, Next.js, Angular). Software na míru přesně pro vaše potřeby.",
-        },
-        {
-          icon: "smartphone",
-          title: "Mobilní aplikace",
-          desc: "Nativní i cross-platform mobilní aplikace pro iOS a Android. Intuitivní UX a výkon na prvním místě.",
+          desc: "Moderní, rychlé a bezpečné weby a webové aplikace postavené na nejnovějších technologiích (React, Next.js, Angular). Backend primárně v Java Spring Boot, hosting a cloudové služby na AWS. Software na míru přesně pro vaše potřeby.",
         },
         {
           icon: "refresh",
           title: "Modernizace softwaru a systémů",
           desc: "Převedeme váš zastaralý software, weby a aplikace na moderní technologie – rychleji, bezpečněji a s lepší uživatelskou zkušeností. Specializujeme se na převod WordPressu do moderních frameworků (Next.js, React) – vyšší výkon, bezpečnost a žádné pluginy.",
+        },
+        {
+          icon: "search",
+          title: "Optimalizace pro AI vyhledávání (GEO + AEO)",
+          desc: "Připravíme váš obsah na generativní vyhledávání (Google AI Overviews, ChatGPT, Perplexity). GEO a AEO zajistí, že váš web AI cituje jako relevantní odpověď.",
+        },
+        {
+          icon: "briefcase",
+          title: "IT Consulting, návrh & UX",
+          desc: "Pomůžeme vám navrhnout správné řešení. Analýza potřeb, návrh architektury, UX/UI design a technologické poradenství – aby váš projekt stál na pevných základech od prvního dne.",
         },
         {
           icon: "cpu",
@@ -56,9 +62,9 @@ export const translations = {
           desc: "Naučíme vás, jak AI využívat v programování i každodenní práci. Kurzy pro školy, firmy i zvídavé jednotlivce.",
         },
         {
-          icon: "search",
-          title: "Optimalizace pro AI vyhledávání (GEO + AEO)",
-          desc: "Připravíme váš obsah na generativní vyhledávání (Google AI Overviews, ChatGPT, Perplexity). GEO a AEO zajistí, že váš web AI cituje jako relevantní odpověď.",
+          icon: "smartphone",
+          title: "Mobilní aplikace",
+          desc: "Nativní i cross-platform mobilní aplikace pro iOS a Android. Intuitivní UX a výkon na prvním místě.",
         },
       ],
     },
@@ -76,7 +82,7 @@ export const translations = {
         },
         {
           title: "Moderní technologie",
-          desc: "Pracujeme s nejnovějšími frameworky a AI nástroji. Váš projekt bude připraven na budoucnost.",
+          desc: "Backend primárně v Java Spring Boot, frontend v Next.js a React. Nasazujeme na cloudové infrastruktuře AWS (S3, SES, Amplify). Váš projekt bude připraven na budoucnost.",
         },
         {
           title: "Komplexní řešení",
@@ -92,9 +98,8 @@ export const translations = {
         {
           level: "Začátečníci",
           title: "Základy programování",
-          desc: "HTML, CSS, JavaScript a základy logického myšlení. Ideální pro žáky základních a středních škol.",
-
-          tags: ["HTML/CSS", "JavaScript", "Děti & studenti"],
+          desc: "HTML, CSS, JavaScript, základy Javy a programování s AI. Ideální pro žáky základních a středních škol.",
+          tags: ["HTML/CSS", "JavaScript / Java", "AI programování"],
         },
         {
           level: "Střední úroveň",
@@ -174,7 +179,7 @@ export const translations = {
         },
         {
           q: "Jak dlouho trvá vývoj mobilní nebo webové aplikace?",
-          a: "Jednoduchý web zvládneme do 2–4 týdnů. Mobilní aplikace nebo komplexnější webová aplikace obvykle trvá 6–16 týdnů. Přesný harmonogram vždy probereme na úvodní konzultaci a přizpůsobíme vašim potřebám.",
+          a: "Jednoduchý prezentační web zvládneme do týdne. Mobilní aplikace nebo komplexnější webová aplikace pak v rámci týdnů, větší projekty v rámci měsíců. Přesný harmonogram vždy probereme na úvodní konzultaci a přizpůsobíme vašim potřebám.",
         },
         {
           q: "Co je GEO a AEO optimalizace a proč ji potřebuji?",
@@ -182,7 +187,7 @@ export const translations = {
         },
         {
           q: "Nabízíte kurzy programování pro děti a žáky škol?",
-          a: "Ano. Máme kurzy pro žáky základních i středních škol zaměřené na základy HTML, CSS a JavaScriptu. Výuka probíhá formou praktických projektů a je přizpůsobena věku a úrovni studentů. Spolupracujeme se školami i se zájmovými kroužky v okolí Mělníka, Štětí a Roudnice nad Labem.",
+          a: "Ano. Máme kurzy pro žáky základních i středních škol zaměřené na základy HTML, CSS a JavaScriptu, ale také Javy a programování s využitím AI nástrojů. Výuka probíhá formou praktických projektů a je přizpůsobena věku a úrovni studentů. Spolupracujeme se školami i se zájmovými kroužky v okolí Mělníka, Štětí a Roudnice nad Labem.",
         },
         {
           q: "Pomůžete nám integrovat AI do stávající aplikace nebo firemního procesu?",
@@ -190,7 +195,7 @@ export const translations = {
         },
         {
           q: "Převedete nám web z WordPressu do moderních technologií?",
-          a: "Ano, to je jedna z našich nejčastějších zakázek. WordPress je skvělý pro začátky, ale časem přináší problémy s výkonem, bezpečností a rostoucím počtem pluginů. Přeneseme váš obsah do moderního frameworku (Next.js, React), výsledkem je výrazně rychlejší web, nižší náklady na provoz a žádné pravidelné aktualizace pluginů.",
+          a: "Ano, to je jedna z našich nejčastějších zakázek. WordPress je skvělý pro začátky, ale časem přináší problémy s výkonem, bezpečností a rostoucím počtem pluginů. Přeneseme váš obsah do moderního frameworku (Next.js, React) – výsledkem je výrazně rychlejší web, nižší náklady na provoz, žádné pluginy a navíc výrazně lepší SEO a AEO skóre pro AI vyhledávače.",
         },
         {
           q: "Pracujete i pro malé firmy a živnostníky z okolí Mělníka?",
@@ -201,6 +206,14 @@ export const translations = {
           a: "CheapApps je lokální firma zaměřená na vývoj softwaru a aplikací se sídlem v Mělníku. Navrhujeme a vyvíjíme software na míru: webové aplikace, mobilní aplikace, firemní systémy a softwarová řešení pro malé i střední firmy. Pracujeme osobně v okolí Mělníka, Štětí, Roudnice nad Labem i vzdáleně po celé ČR. Kontaktujte nás pro bezplatnou konzultaci.",
         },
       ],
+    },
+    portfolio: {
+      title: "Realizované projekty",
+      subtitle: "Vybrané projekty z naší praxe – weby, aplikace a systémy pro reálné klienty.",
+      internalBadge: "Interní / admin",
+      moreTitle: "+ desítky dalších interních řešení",
+      moreDesc: "Firemní systémy, e-shopy, portály a mobilní aplikace pro klienty z průmyslu, retailu, vzdělávání, zemědělství a dalších odvětví.",
+      visitSite: "Navštívit web",
     },
     footer: {
       tagline: "Cheap Apps — cenově přívětivé softwarové řešení a weby bez kompromisů v kvalitě.",
@@ -215,6 +228,7 @@ export const translations = {
   en: {
     nav: {
       services: "Services",
+      portfolio: "Projects",
       education: "Education",
       about: "About",
       faqNav: "FAQ",
@@ -226,7 +240,7 @@ export const translations = {
       title: "Digital solutions\nfor your success",
       slogan: "Cheap Apps — affordable applications and websites without compromising on quality.",
       subtitle:
-        "We build modern web and mobile applications, integrate AI, and educate the programmers of tomorrow – for companies, schools, and individuals in the Mělník, Štětí, Roudnice, and Prague regions.",
+        "We build modern web and mobile applications, integrate AI, and educate the programmers of tomorrow – for companies, schools, and individuals in the Melnik (Mělník), Štětí, Roudnice, and Prague regions of the Czech Republic.",
       cta: "Learn more",
       ctaContact: "Contact us",
     },
@@ -238,17 +252,22 @@ export const translations = {
         {
           icon: "globe",
           title: "Web Applications",
-          desc: "Modern, fast, and secure websites and web apps built on the latest technologies (React, Next.js, Angular).",
-        },
-        {
-          icon: "smartphone",
-          title: "Mobile Applications",
-          desc: "Native and cross-platform mobile apps for iOS and Android. Intuitive UX and performance first.",
+          desc: "Modern, fast, and secure websites and web apps built on the latest technologies (React, Next.js, Angular). Backend primarily in Java Spring Boot, hosting and cloud services on AWS.",
         },
         {
           icon: "refresh",
           title: "System Modernization",
           desc: "We migrate your legacy websites and applications to modern tech stacks – faster, safer, and with a better user experience. We specialise in migrating WordPress sites to modern frameworks (Next.js, React) – better performance, security, and no plugin headaches.",
+        },
+        {
+          icon: "search",
+          title: "AI Search Optimisation (GEO + AEO)",
+          desc: "We optimise your content for generative search engines (Google AI Overviews, ChatGPT, Perplexity). GEO and AEO ensure AI engines cite your site as the authoritative answer.",
+        },
+        {
+          icon: "briefcase",
+          title: "IT Consulting, Design & UX",
+          desc: "We help you design the right solution. Requirements analysis, architecture design, UX/UI design, and technology consulting – so your project is built on solid foundations from day one.",
         },
         {
           icon: "cpu",
@@ -266,9 +285,9 @@ export const translations = {
           desc: "Learn how to use AI in programming and daily work. Courses for schools, businesses, and curious individuals.",
         },
         {
-          icon: "search",
-          title: "AI Search Optimisation (GEO + AEO)",
-          desc: "We optimise your content for generative search engines (Google AI Overviews, ChatGPT, Perplexity). GEO and AEO ensure AI engines cite your site as the authoritative answer.",
+          icon: "smartphone",
+          title: "Mobile Applications",
+          desc: "Native and cross-platform mobile apps for iOS and Android. Intuitive UX and performance first.",
         },
       ],
     },
@@ -278,7 +297,7 @@ export const translations = {
       items: [
         {
           title: "Local presence",
-          desc: "We're close to you – Mělník, Štětí, Roudnice nad Labem, and Prague. Personal approach and fast response.",
+          desc: "We're based in Melnik (Mělník), Central Bohemia, with reach to Štětí, Roudnice nad Labem, and Prague. Personal approach and fast response time.",
         },
         {
           title: "Affordable pricing",
@@ -286,7 +305,7 @@ export const translations = {
         },
         {
           title: "Modern technology",
-          desc: "We use the latest frameworks and AI tools. Your project will be ready for the future.",
+          desc: "Java Spring Boot on the backend, Next.js and React on the frontend. We deploy on AWS cloud infrastructure (S3, SES, Amplify). Your project will be ready for the future.",
         },
         {
           title: "End-to-end solutions",
@@ -302,9 +321,8 @@ export const translations = {
         {
           level: "Beginners",
           title: "Programming Fundamentals",
-          desc: "HTML, CSS, JavaScript, and logical thinking basics. Perfect for primary and secondary school students.",
-
-          tags: ["HTML/CSS", "JavaScript", "Kids & Students"],
+          desc: "HTML, CSS, JavaScript, Java basics, and programming with AI. Perfect for primary and secondary school students.",
+          tags: ["HTML/CSS", "JavaScript / Java", "AI Programming"],
         },
         {
           level: "Intermediate",
@@ -384,7 +402,7 @@ export const translations = {
         },
         {
           q: "How long does it take to develop a mobile or web application?",
-          a: "A simple website can be ready in 2–4 weeks. A mobile application or more complex web application typically takes 6–16 weeks. We always discuss the exact timeline in an initial consultation and adjust it to your needs.",
+          a: "A simple presentation website can be ready within a week. A mobile app or more complex web application takes weeks, larger projects a few months. We always discuss the exact timeline in an initial consultation and adjust it to your needs.",
         },
         {
           q: "What is GEO and AEO optimisation and why do I need it?",
@@ -392,7 +410,7 @@ export const translations = {
         },
         {
           q: "Do you offer programming courses for children and school students?",
-          a: "Yes. We run courses for primary and secondary school students focused on HTML, CSS, and JavaScript fundamentals. Teaching is project-based and adapted to the age and level of the students. We work with schools and after-school clubs in the Mělník, Štětí, and Roudnice nad Labem area.",
+          a: "Yes. We run courses for primary and secondary school students focused on HTML, CSS, JavaScript, Java basics, and programming with AI tools. Teaching is project-based and adapted to the age and level of the students. We work with schools and after-school clubs in the Melnik (Mělník), Štětí, and Roudnice nad Labem area.",
         },
         {
           q: "Can you help us integrate AI into an existing application or business process?",
@@ -400,13 +418,25 @@ export const translations = {
         },
         {
           q: "Can you migrate our website from WordPress to modern technologies?",
-          a: "Yes, this is one of our most common projects. WordPress is great to start with, but over time it brings performance, security, and plugin management issues. We migrate your content to a modern framework (Next.js, React), resulting in a significantly faster website, lower running costs, and no more plugin update headaches.",
+          a: "Yes, this is one of our most common projects. WordPress is great to start with, but over time it brings performance, security, and plugin management issues. We migrate your content to a modern framework (Next.js, React) – the result is a significantly faster website, lower running costs, no plugin updates, and notably better SEO and AEO scores for AI search engines.",
         },
         {
-          q: "Do you work with small businesses and sole traders from the Mělník area?",
-          a: "Absolutely. A large part of our clients are small businesses, sole traders, and local entrepreneurs from Mělník, Štětí, Roudnice nad Labem, and the surrounding area. We are available in person and online, and we always aim to find a solution that fits the real budget of a small business.",
+          q: "Do you work with small businesses and sole traders from the Melnik area?",
+          a: "Absolutely. A large part of our clients are small businesses, sole traders, and local entrepreneurs from Melnik (Mělník), Štětí, Roudnice nad Labem, and the surrounding area. We are available in person and online, and we always aim to find a solution that fits the real budget of a small business.",
+        },
+        {
+          q: "I'm looking for an app or software developer in Melnik — what does CheapApps offer?",
+          a: "CheapApps is a software and application development studio based in Melnik (Mělník), Czech Republic. We build custom web applications, mobile apps, and business software for companies and individuals in Melnik, Štětí, Roudnice nad Labem, Prague, and across Central Bohemia. We work both in person and remotely. Contact us for a free consultation.",
         },
       ],
+    },
+    portfolio: {
+      title: "Our work",
+      subtitle: "A selection of projects we have delivered – websites, applications, and systems for real clients.",
+      internalBadge: "Internal / admin",
+      moreTitle: "+ dozens of internal solutions",
+      moreDesc: "Business systems, e-shops, portals, and mobile apps for clients in manufacturing, retail, education, agriculture, and more.",
+      visitSite: "Visit site",
     },
     footer: {
       tagline: "Cheap Apps — affordable applications and websites without compromising on quality.",

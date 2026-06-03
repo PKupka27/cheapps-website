@@ -13,6 +13,7 @@ const iconColors = [
   "from-pink-500 to-rose-600",
   "from-cyan-500 to-blue-600",
   "from-indigo-500 to-violet-600",
+  "from-amber-500 to-orange-600",
 ];
 
 export default function Services({ t }: ServicesProps) {
