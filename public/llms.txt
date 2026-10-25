@@ -1,0 +1,36 @@
+# CheapApps
+
+> CheapApps (Petr Kupka) je lokální firma na vývoj softwaru z Mělnicka. Vyvíjíme weby a aplikace na míru, modernizujeme systémy, integrujeme AI do firemních procesů a učíme programování a práci s AI. Působíme osobně v okolí Mělníka, Štětí, Roudnice nad Labem a Prahy, na dálku po celé ČR.
+
+Web je dvojjazyčný (česky a anglicky). Anglická verze je na adrese https://cheapps.cz/?lang=en.
+
+## Veřejné stránky
+
+- [CheapApps – úvodní stránka (česky)](https://cheapps.cz/): přehled služeb, realizované projekty, vzdělávání, časté dotazy a kontakt
+- [CheapApps – homepage (English)](https://cheapps.cz/?lang=en): the same content in English
+
+## Služby
+
+- Webový software a aplikace: weby a webové aplikace v Reactu, Next.js a Angularu, backend primárně v Javě (Spring Boot), hosting a cloud na AWS (S3, SES, Amplify)
+- Modernizace softwaru a systémů: převod zastaralých webů a aplikací na moderní technologie, včetně převodu WordPressu do Next.js / Reactu
+- Integrace AI: chatboti, automatizace, analýza dat, doporučovací systémy (např. ChatGPT API, Google Gemini, Mistral)
+- Optimalizace pro AI vyhledávání (GEO + AEO): příprava obsahu pro Google AI Overviews, ChatGPT, Perplexity
+- IT consulting, návrh a UX: analýza potřeb, návrh architektury, UX/UI
+- Mobilní aplikace pro iOS a Android
+- Kurzy programování a kurzy AI (adopce AI v práci) pro školy, firmy i jednotlivce
+
+## Realizované projekty (jak jsou uvedeny na webu)
+
+- [Antik Spomysl](https://antik-spomysl.cz): platforma pro správu starožitností (e-shop, rezervační systém, admin rozhraní)
+- [Tomáš Hušák Photography](https://tomashusak-photography.com): fotografické portfolio s galeriemi a rezervačním systémem
+- [Silo Střednice](https://silostrednice.cz): webová prezentace zemědělského podniku
+
+## Kontakt a provozovatel
+
+- Provozovatel: Petr Kupka (CheapApps)
+- IČO: 17989027
+- Sídlo: Družstevní 523, 411 08 Štětí
+- E-mail: info@cheapps.cz
+- Telefon: +420 732 579 117
+- Nejsem plátce DPH.
+- Odpovídáme do 24 hodin; nezávaznou kalkulaci připravujeme zdarma.

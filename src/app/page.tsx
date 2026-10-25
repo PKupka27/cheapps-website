@@ -21,12 +21,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const isCs = locale === "cs";
 
   const title = isCs
-    ? "CheapApps | Vývoj softwaru & aplikací, AI & vzdělávání | Mělník"
-    : "CheapApps | Software & App Development, AI & Education | Prague";
+    ? "Vývoj aplikací a webů na míru Mělnicko | AI integrace – CheapApps"
+    : "Custom Web & App Development in Mělník Region | AI Integration – CheapApps";
 
   const description = isCs
-    ? "CheapApps nabízí vývoj softwaru a aplikací na míru, webové a mobilní aplikace, modernizaci systémů, integraci AI a kurzy programování. Působíme v Mělníku, Štětí, Roudnici nad Labem a Praze."
-    : "CheapApps — affordable software and application development based in Melnik (Mělník), Czech Republic. We build web and mobile applications, integrate AI, and run programming courses for businesses in Melnik, Prague, and Central Bohemia.";
+    ? "Weby a aplikace na míru (Spring Boot, Next.js, AWS), integrace AI do firem a kurzy programování a AI. Mělnicko, Štětí, Roudnice, Praha. Kalkulace zdarma."
+    : "Custom websites and apps (Spring Boot, Next.js, AWS), AI integration for businesses, programming and AI courses. Mělník region, Štětí, Roudnice, Prague.";
 
   const keywords = isCs
     ? "vývoj softwaru, software na míru, softwarové řešení, vývoj aplikací, webové aplikace, mobilní aplikace, AI integrace, kurzy programování, Mělník, Štětí, Roudnice nad Labem, Praha, modernizace webu, vývoj webu, digitalizace, software mělník"
@@ -71,15 +71,24 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       description,
       creator: "@cheapapps",
     },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        "cs-CZ": "https://cheapps.cz/",
-        "en-US": "https://cheapps.cz/?lang=en",
-        "x-default": "https://cheapps.cz/",
-      },
-    },
+    // POZOR: `alternates` (canonical + hreflang) tady záměrně NENÍ. Next.js 15.3 u adres s cestou "/"
+    // zahazuje query string, takže `/?lang=en` dostalo canonical i hreflang "https://cheapps.cz"
+    // (angličtina by se tvářila jako duplikát češtiny). Odkazy proto vykreslujeme přímo v <Home />
+    // (React 19 je přesune do <head>), viz LanguageLinks níže.
   };
+}
+
+function LanguageLinks({ locale }: { locale: string }) {
+  const csUrl = "https://cheapps.cz/";
+  const enUrl = "https://cheapps.cz/?lang=en";
+  return (
+    <>
+      <link rel="canonical" href={locale === "en" ? enUrl : csUrl} />
+      <link rel="alternate" hrefLang="cs" href={csUrl} />
+      <link rel="alternate" hrefLang="en" href={enUrl} />
+      <link rel="alternate" hrefLang="x-default" href={csUrl} />
+    </>
+  );
 }
 
 export default async function Home({ searchParams }: Props) {
@@ -87,57 +96,95 @@ export default async function Home({ searchParams }: Props) {
   const locale = lang === "en" ? "en" : "cs";
   const t = getT(locale);
 
+  const SITE_URL = "https://cheapps.cz";
+
+  // Strukturovaná data: Organization + LocalBusiness/ProfessionalService (@graph).
+  // FAQPage je už generované v komponentě Faq.tsx (jen jednou na stránku), proto ho sem neduplikujeme.
+  // Bez aggregateRating / recenzí. sameAs zatím vynecháno (na webu není ověřený profil).
   const schemaJson = {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ProfessionalService"],
-    name: "CheapApps",
-    description:
-      locale === "cs"
-        ? "Vývoj softwaru a aplikací na míru, webové a mobilní aplikace, AI integrace, GEO/AEO optimalizace a vzdělávání v programování. Cenově přívětivé softwarové řešení v okolí Mělníka a Prahy."
-        : "Custom software and application development, web and mobile apps, AI integration, GEO/AEO optimisation, and programming education. Affordable software solutions in Melnik (Mělník) and Prague, Czech Republic.",
-    url: "https://cheapps.cz",
-    email: "info@cheapps.cz",
-    telephone: "+420732579117",
-    priceRange: "Kč",
-    openingHours: "Mo-Fr 09:00-18:00",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Mělník",
-      addressRegion: "Středočeský kraj",
-      addressCountry: "CZ",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "50.3505",
-      longitude: "14.4815",
-    },
-    areaServed: [
-      { "@type": "City", name: "Mělník" },
-      { "@type": "City", name: "Štětí" },
-      { "@type": "City", name: "Roudnice nad Labem" },
-      { "@type": "City", name: "Praha" },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "CheapApps",
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/logo.png`,
+          width: 270,
+          height: 268,
+        },
+        email: "info@cheapps.cz",
+        telephone: "+420732579117",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Družstevní 523",
+          addressLocality: "Štětí",
+          postalCode: "411 08",
+          addressCountry: "CZ",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+420732579117",
+          email: "info@cheapps.cz",
+          contactType: "customer service",
+          availableLanguage: ["Czech", "English"],
+        },
+      },
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": `${SITE_URL}/#localbusiness`,
+        name: "CheapApps",
+        description:
+          locale === "cs"
+            ? "Vývoj softwaru a aplikací na míru, webové a mobilní aplikace, AI integrace, GEO/AEO optimalizace a vzdělávání v programování. Cenově přívětivé softwarové řešení v okolí Mělníka a Prahy."
+            : "Custom software and application development, web and mobile apps, AI integration, GEO/AEO optimisation, and programming education. Affordable software solutions in Melnik (Mělník) and Prague, Czech Republic.",
+        url: SITE_URL,
+        image: `${SITE_URL}/logo.png`,
+        logo: `${SITE_URL}/logo.png`,
+        email: "info@cheapps.cz",
+        telephone: "+420732579117",
+        priceRange: "Kč",
+        openingHours: "Mo-Fr 09:00-18:00",
+        parentOrganization: { "@id": `${SITE_URL}/#organization` },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Družstevní 523",
+          addressLocality: "Štětí",
+          postalCode: "411 08",
+          addressCountry: "CZ",
+        },
+        areaServed: [
+          { "@type": "AdministrativeArea", name: "Mělnicko" },
+          { "@type": "City", name: "Roudnice nad Labem" },
+          { "@type": "City", name: "Štětí" },
+          { "@type": "City", name: "Praha" },
+          { "@type": "City", name: "Mělník" },
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+420732579117",
+          email: "info@cheapps.cz",
+          contactType: "customer service",
+          availableLanguage: ["Czech", "English"],
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: locale === "cs" ? "Digitální služby CheapApps" : "CheapApps Digital Services",
+          itemListElement: [
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Vývoj softwaru na míru" : "Custom Software Development" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Vývoj webových aplikací" : "Web Application Development" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Vývoj mobilních aplikací" : "Mobile App Development" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Modernizace systémů a převod WordPressu do Next.js / React" : "System Modernisation & WordPress to Next.js / React Migration" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Integrace AI do aplikací" : "AI Integration" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Kurzy programování" : "Programming Courses" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Kurzy AI a adoptování AI" : "AI Courses & AI Adoption" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "GEO a AEO optimalizace pro AI vyhledávání" : "GEO & AEO AI Search Optimisation" } },
+          ],
+        },
+      },
     ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+420732579117",
-      email: "info@cheapps.cz",
-      contactType: "customer service",
-      availableLanguage: ["Czech", "English"],
-    },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: locale === "cs" ? "Digitální služby CheapApps" : "CheapApps Digital Services",
-      itemListElement: [
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Vývoj softwaru na míru" : "Custom Software Development" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Vývoj webových aplikací" : "Web Application Development" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Vývoj mobilních aplikací" : "Mobile App Development" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Modernizace systémů a převod WordPressu do Next.js / React" : "System Modernisation & WordPress to Next.js / React Migration" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Integrace AI do aplikací" : "AI Integration" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Kurzy programování" : "Programming Courses" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "Kurzy AI a adoptování AI" : "AI Courses & AI Adoption" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: locale === "cs" ? "GEO a AEO optimalizace pro AI vyhledávání" : "GEO & AEO AI Search Optimisation" } },
-      ],
-    },
   };
 
   return (
@@ -146,6 +193,7 @@ export default async function Home({ searchParams }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJson) }}
       />
+      <LanguageLinks locale={locale} />
       <Navbar t={t} locale={locale} />
       <main>
         <Hero t={t} locale={locale} />
