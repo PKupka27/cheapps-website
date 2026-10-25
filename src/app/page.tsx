@@ -71,15 +71,24 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       description,
       creator: "@cheapapps",
     },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        "cs-CZ": "https://cheapps.cz/",
-        "en-US": "https://cheapps.cz/?lang=en",
-        "x-default": "https://cheapps.cz/",
-      },
-    },
+    // POZOR: `alternates` (canonical + hreflang) tady záměrně NENÍ. Next.js 15.3 u adres s cestou "/"
+    // zahazuje query string, takže `/?lang=en` dostalo canonical i hreflang "https://cheapps.cz"
+    // (angličtina by se tvářila jako duplikát češtiny). Odkazy proto vykreslujeme přímo v <Home />
+    // (React 19 je přesune do <head>), viz LanguageLinks níže.
   };
+}
+
+function LanguageLinks({ locale }: { locale: string }) {
+  const csUrl = "https://cheapps.cz/";
+  const enUrl = "https://cheapps.cz/?lang=en";
+  return (
+    <>
+      <link rel="canonical" href={locale === "en" ? enUrl : csUrl} />
+      <link rel="alternate" hrefLang="cs" href={csUrl} />
+      <link rel="alternate" hrefLang="en" href={enUrl} />
+      <link rel="alternate" hrefLang="x-default" href={csUrl} />
+    </>
+  );
 }
 
 export default async function Home({ searchParams }: Props) {
@@ -184,6 +193,7 @@ export default async function Home({ searchParams }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJson) }}
       />
+      <LanguageLinks locale={locale} />
       <Navbar t={t} locale={locale} />
       <main>
         <Hero t={t} locale={locale} />
