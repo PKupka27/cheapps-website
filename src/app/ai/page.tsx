@@ -72,9 +72,6 @@ export default function AiPage() {
             </div>
             <p className={styles.small}>Půldenní workshop pro tým od 9 900 Kč · Školy: verze pro sborovnu · Mělník, Štětí, Roudnice, Neratovice, Kralupy</p>
           </div>
-          <div className={`${styles.photo} ${styles.todoBlock}`}>
-            <div><strong>DOPLNIT: fotka Petra</strong><br />(portrét, ideálně při výuce nebo u notebooku)</div>
-          </div>
         </div>
       </section>
 
@@ -270,9 +267,19 @@ export default function AiPage() {
         <div className={styles.wrap}>
           <span className={styles.eyebrow}>Kdo vás bude učit</span>
           <h2>Petr Kupka, Mělník</h2>
-          <div className={styles.todoBlock}>
-            <p><strong>DOPLNIT: text „O mně“ (3–4 věty, v 1. osobě).</strong></p>
-            <p style={{ margin: 0 }}>Kostra z návrhu, upravit podle skutečnosti: kolik let praxe ve vývoji (návrh uvádí 13, ověřit), na čem pracuješ, jak AI používáš v práci a proč tomu rozumíš víc než jen z rychlokurzu. Fotka, odkaz na LinkedIn (pokud chceš). Bez čísel, která nejdou doložit.</p>
+          <div className={styles.about}>
+            <img
+              className={styles.avatar}
+              src="/petr-kupka.jpg"
+              alt="Petr Kupka"
+              width={200}
+              height={200}
+              loading="lazy"
+            />
+            <div className={styles.aboutText}>
+              <p>Jsem Petr Kupka, vývojář softwaru s 13 lety praxe. Nejvíc se pohybuji v Javě a Spring Bootu, na frontendu v Angularu, Reactu a Next.js a v cloudu na AWS. Vyvíjím systémy, na které se lidé musí spolehnout, a AI nástroje při práci používám každý den – nejen k psaní kódu, ale i k analýze, dokumentaci a automatizaci rutinních úkolů. Proto vím, co opravdu funguje a kde je potřeba opatrnost.</p>
+              <p>Workshopy proto stavím na konkrétních příkladech z reálné práce, ne na teorii. Pod značkou CheapApps navíc nabízím weby, aplikace a kurzy programování a AI.</p>
+            </div>
           </div>
           <h3 style={{ marginTop: '32px' }}>Reference</h3>
           <div className={styles.todoBlock}>
@@ -344,7 +351,7 @@ export default function AiPage() {
             <div className={`${styles.card} ${styles.contactDirect}`}>
               <h3>Nebo napište či zavolejte přímo</h3>
               <p>E-mail: <a href="mailto:info@cheapps.cz">info@cheapps.cz</a></p>
-              <p>Telefon: <span className={styles.todo}>DOPLNIT: telefon</span></p>
+              <p>Telefon: <a href="tel:+420732579117">+420 732 579 117</a></p>
               <p style={{ marginTop: '1em' }}>Raději se nejdřív zeptáte? <strong>Domluvme 20min hovor zdarma</strong>, nezávazně.</p>
               <p><a className={`${styles.btn} ${styles.ghost}`} href="mailto:info@cheapps.cz?subject=Domluva%2020min%20hovoru%20%E2%80%93%20AI%20workshop">Domluvit hovor e-mailem</a></p>
             </div>
