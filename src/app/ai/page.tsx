@@ -270,7 +270,7 @@ export default function AiPage() {
           <div className={styles.about}>
             <img
               className={styles.avatar}
-              src="/petr-kupka.jpg"
+              src="/img/petr-kupka.jpg"
               alt="Petr Kupka"
               width={200}
               height={200}
