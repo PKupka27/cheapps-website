@@ -7,7 +7,13 @@
 //   2) zapsat ho do mapy níže
 // Obrázek je pak dostupný na /img/<nazev>.jpg
 import petrKupka from "./petr-kupka";
+import dneszitranavzdyPreview from "./dneszitranavzdy-preview";
+import artregionalPreview from "./artregional-preview";
+import zusStetiPreview from "./zus-steti-preview";
 
 export const images = new Map<string, string>([
   ["petr-kupka", petrKupka],
+  ["dneszitranavzdy-preview", dneszitranavzdyPreview],
+  ["artregional-preview", artregionalPreview],
+  ["zus-steti-preview", zusStetiPreview],
 ]);

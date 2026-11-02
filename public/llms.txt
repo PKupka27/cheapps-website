@@ -24,6 +24,9 @@ Web je dvojjazyčný (česky a anglicky). Anglická verze je na adrese https://c
 - [Antik Spomysl](https://antik-spomysl.cz): platforma pro správu starožitností (e-shop, rezervační systém, admin rozhraní)
 - [Tomáš Hušák Photography](https://tomashusak-photography.com): fotografické portfolio s galeriemi a rezervačním systémem
 - [Silo Střednice](https://silostrednice.cz): webová prezentace zemědělského podniku
+- [Dnes. Zítra. Navždy.](https://dneszitranavzdy.cz): produktový web digitálního svatebního alba (galerie, vzkázník, sdílení jedním odkazem, ceník a nezávazná objednávka)
+- [ArtRegional](https://artregional.com): online galerie a e-shop s originálními uměleckými díly českých umělců
+- [Základní umělecká škola Štětí](https://zus-steti.cz): web základní umělecké školy (obory, přihlášky, aktuality a galerie)
 
 ## Kontakt a provozovatel
 

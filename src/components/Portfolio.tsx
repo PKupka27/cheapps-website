@@ -55,6 +55,48 @@ const projects = (locale: string) => [
     internal: false,
     gradient: "from-green-700 to-emerald-900",
   },
+  {
+    name: "Dnes. Zítra. Navždy.",
+    url: "dneszitranavzdy.cz",
+    href: "https://dneszitranavzdy.cz",
+    descCs:
+      "Produktový web digitálního svatebního alba: galerie, vzkázník a sdílení jedním odkazem, s ceníkem a nezávaznou objednávkou.",
+    descEn:
+      "Product website for a digital wedding album: gallery, guestbook and sharing via a single link, with pricing and an enquiry form.",
+    tech: ["Next.js"],
+    preview: "/img/dneszitranavzdy-preview.jpg",
+    adminImages: [],
+    internal: false,
+    gradient: "from-rose-700 to-pink-900",
+  },
+  {
+    name: "ArtRegional",
+    url: "artregional.com",
+    href: "https://artregional.com",
+    descCs:
+      "Online galerie a e-shop s originálními uměleckými díly českých umělců: obrazy, sochy, porcelán a keramika, filtrování podle autora, kategorie a techniky, košík.",
+    descEn:
+      "Online gallery and e-shop with original artworks by Czech artists: paintings, sculptures, porcelain and ceramics, filtering by author, category and technique, shopping cart.",
+    tech: ["Next.js", "React", "Material UI"],
+    preview: "/img/artregional-preview.jpg",
+    adminImages: [],
+    internal: false,
+    gradient: "from-violet-700 to-purple-900",
+  },
+  {
+    name: "Základní umělecká škola Štětí",
+    url: "zus-steti.cz",
+    href: "https://zus-steti.cz",
+    descCs:
+      "Web základní umělecké školy: hudební, literárně-dramatický, taneční a výtvarný obor, přihlášky, aktuality a galerie.",
+    descEn:
+      "Website of a primary art school: music, literary-drama, dance and visual arts departments, applications, news and gallery.",
+    tech: ["Next.js"],
+    preview: "/img/zus-steti-preview.jpg",
+    adminImages: [],
+    internal: false,
+    gradient: "from-sky-700 to-blue-900",
+  },
 ];
 
 export default function Portfolio({ t, locale }: PortfolioProps) {
