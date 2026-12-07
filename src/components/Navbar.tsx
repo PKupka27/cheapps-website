@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import type { Translations } from "@/lib/i18n";
+import { AI_LINK, SERVICE_LINKS } from "@/lib/serviceLinks";
 
 interface NavbarProps {
   t: Translations;
@@ -13,6 +14,7 @@ interface NavbarProps {
 export default function Navbar({ t, locale }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -23,6 +25,7 @@ export default function Navbar({ t, locale }: NavbarProps) {
   }, []);
 
   const otherLocale = locale === "cs" ? "en" : "cs";
+  const isCs = locale === "cs";
 
   function switchLocale() {
     document.cookie = `locale=${otherLocale};path=/;max-age=31536000;SameSite=Lax`;
@@ -31,7 +34,6 @@ export default function Navbar({ t, locale }: NavbarProps) {
   }
 
   const navLinks = [
-    { href: "#services", label: t.nav.services },
     { href: "#portfolio", label: t.nav.portfolio },
     { href: "#education", label: t.nav.education },
     { href: "#about", label: t.nav.about },
@@ -62,6 +64,59 @@ export default function Navbar({ t, locale }: NavbarProps) {
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-6">
+          {/* Služby: rozbalovací nabídka se stránkami služeb */}
+          <div
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setServicesOpen(false);
+            }}
+          >
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={servicesOpen}
+              onClick={() => setServicesOpen((o) => !o)}
+              className={`text-sm font-medium transition-colors hover:text-brand-500 inline-flex items-center gap-1 ${
+                scrolled ? "text-gray-700" : "text-white/90"
+              }`}
+            >
+              {t.nav.services}
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            {servicesOpen && (
+              <div className="absolute left-0 top-full pt-2 w-64">
+                <div className="bg-white rounded-xl shadow-lg border border-gray-100 py-2">
+                  {SERVICE_LINKS.map((s) => (
+                    <Link
+                      key={s.href}
+                      href={s.href}
+                      className="block px-4 py-2 text-sm text-gray-700 hover:text-brand-600 hover:bg-brand-50"
+                    >
+                      {isCs ? s.cs : s.en}
+                    </Link>
+                  ))}
+                  <a
+                    href="#services"
+                    onClick={() => setServicesOpen(false)}
+                    className="block px-4 py-2 text-sm text-gray-500 border-t border-gray-100 mt-1 hover:text-brand-600 hover:bg-brand-50"
+                  >
+                    {isCs ? "Přehled služeb" : "All services"}
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+          {/* AI je hlavní nabídka: výrazný odkaz */}
+          <Link
+            href={AI_LINK.href}
+            className="text-sm font-semibold px-3 py-1 rounded-full bg-brand-600 text-white hover:bg-brand-700 transition-colors"
+          >
+            {isCs ? AI_LINK.cs : AI_LINK.en}
+          </Link>
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -115,6 +170,26 @@ export default function Navbar({ t, locale }: NavbarProps) {
       {menuOpen && (
         <div className="md:hidden bg-white border-b border-gray-100 shadow-lg">
           <div className="px-4 py-3 space-y-1">
+            <Link
+              href={AI_LINK.href}
+              onClick={() => setMenuOpen(false)}
+              className="block px-3 py-2 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-lg transition-colors"
+            >
+              {isCs ? AI_LINK.cs : AI_LINK.en}
+            </Link>
+            <div className="px-3 pt-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
+              {t.nav.services}
+            </div>
+            {SERVICE_LINKS.map((s) => (
+              <Link
+                key={s.href}
+                href={s.href}
+                onClick={() => setMenuOpen(false)}
+                className="block pl-6 pr-3 py-2 text-sm font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
+              >
+                {isCs ? s.cs : s.en}
+              </Link>
+            ))}
             {navLinks.map((link) => (
               <a
                 key={link.href}

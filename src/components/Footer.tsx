@@ -1,12 +1,15 @@
 import type { Translations } from "@/lib/i18n";
 import CheappsCredit from "./CheappsCredit";
+import { AI_LINK, SERVICE_LINKS } from "@/lib/serviceLinks";
 
 interface FooterProps {
   t: Translations;
+  locale?: string;
 }
 
-export default function Footer({ t }: FooterProps) {
+export default function Footer({ t, locale = "cs" }: FooterProps) {
   const year = new Date().getFullYear();
+  const isCs = locale === "cs";
 
   return (
     <footer className="bg-gray-900 text-white">
@@ -24,7 +27,7 @@ export default function Footer({ t }: FooterProps) {
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">{t.footer.tagline}</p>
             <p className="text-gray-500 text-xs mt-3">
-              Mělník · Štětí · Roudnice · Praha
+              Štětí · Mělník · Roudnice · Praha
             </p>
           </div>
 
@@ -34,13 +37,21 @@ export default function Footer({ t }: FooterProps) {
               {t.footer.services}
             </div>
             <ul className="space-y-2.5">
-              {t.services.items.slice(0, 4).map((item) => (
-                <li key={item.title}>
+              <li>
+                <a
+                  href={AI_LINK.href}
+                  className="text-sm font-semibold text-white hover:text-brand-300 transition-colors"
+                >
+                  {isCs ? AI_LINK.cs : AI_LINK.en}
+                </a>
+              </li>
+              {SERVICE_LINKS.map((s) => (
+                <li key={s.href}>
                   <a
-                    href="#services"
+                    href={s.href}
                     className="text-sm text-gray-400 hover:text-white transition-colors"
                   >
-                    {item.title}
+                    {isCs ? s.cs : s.en}
                   </a>
                 </li>
               ))}
