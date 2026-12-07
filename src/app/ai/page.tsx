@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import styles from "./ai.module.css";
 
 /**
- * NÁVRH: dokud je DRAFT = true, stránka má noindex, v titulku "| NÁVRH" a nahoře žlutý pruh.
- * Před ostrým nasazením přepnout na false (a doplnit všechna místa označená DOPLNIT).
+ * Stránka je ostrá (DRAFT = false). Při návratu na true má noindex, v titulku "| NÁVRH" a nahoře žlutý pruh.
  */
-const DRAFT = true;
+const DRAFT = false;
 
 const SITE_URL = "https://cheapps.cz";
 const CANONICAL = `${SITE_URL}/ai`;
@@ -23,7 +22,7 @@ const MAILTO_FORM =
  * - Stránka je jen česky (bez přepínače ?lang=); root wrapper má lang="cs",
  *   protože <html lang> se bere z cookie "locale".
  * - Middleware (src/middleware.ts) /ai nepřesměrovává, jen nastaví cookie "locale".
- * - Draft: stránka NENÍ v sitemap.ts ani v Navbaru.
+ * - Stránka je v sitemap.ts, v Navbaru a ve Footeru.
  */
 const TITLE = "AI do práce – workshopy Petra Kupky";
 
@@ -223,7 +222,7 @@ export default function AiPage() {
               <li>krátký dotazník hned po workshopu a 20min hovor po 2 týdnech (co lidé opravdu používají),</li>
               <li>30 minut s vedením na sepsání 3 činností, které by šlo zautomatizovat.</li>
             </ol>
-            <p><strong>Pilotní termíny do 15. 12. 2026.</strong></p>
+            <p><strong>Pilotní termíny do 31. 1. 2027.</strong></p>
             <a className={`${styles.btn} ${styles.primary}`} href="#kontakt">Chci pilotní termín</a>
           </div>
         </div>
@@ -266,7 +265,7 @@ export default function AiPage() {
       <section className={styles.alt} id="o-mne">
         <div className={styles.wrap}>
           <span className={styles.eyebrow}>Kdo vás bude učit</span>
-          <h2>Petr Kupka, Mělník</h2>
+          <h2>Petr Kupka, Štětí</h2>
           <div className={styles.about}>
             <img
               className={styles.avatar}
@@ -277,14 +276,12 @@ export default function AiPage() {
               loading="lazy"
             />
             <div className={styles.aboutText}>
-              <p>Jsem Petr Kupka, vývojář softwaru s 13 lety praxe. Nejvíc se pohybuji v Javě a Spring Bootu, na frontendu v Angularu, Reactu a Next.js a v cloudu na AWS. Vyvíjím systémy, na které se lidé musí spolehnout, a AI nástroje při práci používám každý den – nejen k psaní kódu, ale i k analýze, dokumentaci a automatizaci rutinních úkolů. Proto vím, co opravdu funguje a kde je potřeba opatrnost.</p>
+              <p>Jsem Petr Kupka, vývojář softwaru s 12 lety praxe. Nejvíc se pohybuji v Javě a Spring Bootu, na frontendu v Angularu, Reactu a Next.js a v cloudu na AWS. Vyvíjím systémy, na které se lidé musí spolehnout, a AI nástroje při práci používám každý den – nejen k psaní kódu, ale i k analýze, dokumentaci a automatizaci rutinních úkolů. Proto vím, co opravdu funguje a kde je potřeba opatrnost.</p>
               <p>Workshopy proto stavím na konkrétních příkladech z reálné práce, ne na teorii. Pod značkou CheapApps navíc nabízím weby, aplikace a kurzy programování a AI.</p>
             </div>
           </div>
           <h3 style={{ marginTop: '32px' }}>Reference</h3>
-          <div className={styles.todoBlock}>
-            <p style={{ margin: 0 }}><strong>DOPLNIT po pilotech:</strong> citace účastníků workshopu (jméno, funkce, organizace) a fotky. Do té doby sem nic nepsat. Případně krátký odkaz na hotové weby na cheapps.cz (Antik Spomysl, Tomáš Hušák Photography, Silo Střednice).</p>
-          </div>
+          <p>Reference z workshopů přibudou po prvních pilotních termínech. Do té doby se můžete podívat na <a href="/#portfolio">weby a aplikace, které pro klienty vyvíjím</a> (Antik Spomysl, Tomáš Hušák Photography, Silo Střednice a další).</p>
         </div>
       </section>
 
@@ -314,16 +311,12 @@ export default function AiPage() {
             <p>Hlavně ty, které už máte nebo které jsou zdarma: ChatGPT, Microsoft Copilot (pokud máte Microsoft 365), Gemini (pokud máte Google Workspace). Ukážu, kdy se placená verze vyplatí a kdy ne.</p>
           </details>
           <details>
-            <summary>Dá se workshop pro školu zaplatit ze šablon OP JAK?</summary>
-            <p>Balíček 2 × 4 h má 8 hodin, a odpovídá tak minimálnímu rozsahu vzdělávání v šablonách „Vzdělávání pracovníků ve vzdělávání“, kde je umělá inteligence mezi podporovanými tématy. Zda to jde ve vašem případě, záleží na schváleném projektu vaší školy, proto si to prosím ověřte ve svém projektu. Osvědčení a prezenční listinu dodám. <span className={styles.todo}>OVĚŘIT před zveřejněním</span></p>
-          </details>
-          <details>
             <summary>Kde workshop probíhá?</summary>
             <p>U vás: v kanceláři nebo ve sborovně. Pro firmy i online (2 × 1,5 h). Cesta v okolí Mělníka, Štětí, Roudnice, Neratovic a Kralup je v ceně.</p>
           </details>
           <details>
             <summary>Kdy se dá workshop uspořádat?</summary>
-            <p>Nejčastěji odpoledne. Konkrétní termín domluvíme podle vás. <span className={styles.todo}>DOPLNIT: reálné dny/časy, které můžeš nabídnout</span></p>
+            <p>Nejčastěji odpoledne. Pevné termíny nevypisuji, termín dle domluvy – přizpůsobím se vám.</p>
           </details>
         </div>
       </section>
@@ -345,7 +338,7 @@ export default function AiPage() {
               <label>Počet lidí<input type="number" name="pocet" min={1} /></label>
               <label>Telefon (nepovinné)<input type="tel" name="telefon" autoComplete="tel" /></label>
               <label className={styles.full}>Zpráva<textarea name="zprava" rows={4} placeholder="Např. jsme účetní kancelář, 8 lidí, nejvíc času nám berou dotazy klientů…" /></label>
-              <p className={`${styles.full} ${styles.note}`} style={{ margin: 0 }}>Odesláním souhlasíte se zpracováním údajů za účelem odpovědi. <span className={styles.todo}>DOPLNIT: odkaz na zásady ochrany osobních údajů</span></p>
+              <p className={`${styles.full} ${styles.note}`} style={{ margin: 0 }}>Odesláním souhlasíte se zpracováním údajů za účelem odpovědi na váš dotaz. Údaje nepředávám dál a nepoužívám je k marketingu.</p>
               <div className={styles.full}><button className={`${styles.btn} ${styles.primary}`} type="submit">Chci termín workshopu</button></div>
             </form>
             <div className={`${styles.card} ${styles.contactDirect}`}>
@@ -365,7 +358,7 @@ export default function AiPage() {
         <div className={styles.wrap}>
           <p><strong style={{ color: '#fff' }}>AI do práce – workshopy Petra Kupky</strong> · služba <a href="https://cheapps.cz">CheapApps</a></p>
           <p>Provozovatel: Petr Kupka · IČO: 17989027 · Sídlo: Družstevní 523, 411 08 Štětí · Nejsem plátce DPH · <a href="mailto:info@cheapps.cz">info@cheapps.cz</a></p>
-          <p><span className={styles.todo}>DOPLNIT: stránka Ochrana osobních údajů</span> · Mělník, Štětí, Roudnice nad Labem, Neratovice, Kralupy nad Vltavou, Praha</p>
+          <p>Štětí, Mělník, Roudnice nad Labem, Neratovice, Kralupy nad Vltavou, Praha</p>
         </div>
       </footer>
     </div>

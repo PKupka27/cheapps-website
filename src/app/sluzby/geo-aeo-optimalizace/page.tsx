@@ -11,7 +11,7 @@ import styles from "./geo-aeo-optimalizace.module.css";
  * - Stránka je jen česky (bez přepínače ?lang=); wrapper má lang="cs".
  * - Middleware (src/middleware.ts) stránku nepřesměrovává, jen nastaví cookie "locale".
  */
-const DRAFT = true;
+const DRAFT = false;
 
 const SITE_URL = "https://cheapps.cz";
 const SLUG = "geo-aeo-optimalizace";
@@ -27,6 +27,8 @@ const SERVICE_DESCRIPTION = "Optimalizace obsahu webu pro generativní vyhledáv
 const DELIVER_TITLE = "Co dodáváme";
 const AUDIENCE_TITLE = "Pro koho to je";
 const EXTRA_KIND: "portfolio" | "portfolio_seo" | "ai_prices" | "workshop" | "none" = "portfolio_seo";
+
+const PRICE_NOTE = "Cena podle toho, jak je váš web postavený: na dotaz, posouzení a nezávazná kalkulace zdarma. Nejsem plátce DPH.";
 
 const EMAIL = "info@cheapps.cz";
 const PHONE_DISPLAY = "+420 732 579 117";
@@ -123,13 +125,12 @@ const FAQ: Faq[] = [
   },
   {
     "q": "Kolik optimalizace stojí?",
-    "a": "Záleží na rozsahu webu. Napište nám a připravíme nezávaznou kalkulaci zdarma."
+    "a": "Záleží na tom, jak je váš web postavený (např. WordPress, vlastní kód, e-shop) a jak je rozsáhlý. Cena je proto na dotaz: web nejdřív posoudím a nezávaznou kalkulaci připravím zdarma. Nejsem plátce DPH."
   }
 ];
 
 // Co musí Petr doplnit nebo schválit před zveřejněním (zobrazí se jen v DRAFT režimu).
 const TODOS: string[] = [
-  "Ceník nebo orientační rozpětí GEO/AEO auditu a implementace (na webu zatím není).",
   "Vlastní měřitelné výsledky nebo případová studie (zatím nic nepublikujeme)."
 ];
 
@@ -325,11 +326,7 @@ export default function ServicePage() {
               ))}
             </div>
 
-            {EXTRA_KIND === "ai_prices" && (
-              <p className={styles.note}>
-                Nejsem plátce DPH. Provoz nástrojů účtuji zvlášť a vždy ho předem vyčíslím.
-              </p>
-            )}
+            <p className={styles.note}>{PRICE_NOTE}</p>
           </div>
         </section>
 
@@ -463,7 +460,7 @@ export default function ServicePage() {
             <strong style={{ color: "#fff" }}>CheapApps</strong> · <a href="/">Úvodní stránka</a> · <a href="/#services">Služby</a> · <a href="/#contact">Kontakt</a>
           </p>
           <p>Provozovatel: Petr Kupka · IČO: 17989027 · Sídlo: Družstevní 523, 411 08 Štětí · Nejsem plátce DPH · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></p>
-          <p>Mělník, Štětí, Roudnice nad Labem, Praha</p>
+          <p>Štětí, Mělník, Roudnice nad Labem, Praha</p>
         </div>
       </footer>
     </div>

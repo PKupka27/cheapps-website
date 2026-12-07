@@ -11,22 +11,24 @@ import styles from "./vyvoj-webu-a-aplikaci.module.css";
  * - Stránka je jen česky (bez přepínače ?lang=); wrapper má lang="cs".
  * - Middleware (src/middleware.ts) stránku nepřesměrovává, jen nastaví cookie "locale".
  */
-const DRAFT = true;
+const DRAFT = false;
 
 const SITE_URL = "https://cheapps.cz";
 const SLUG = "vyvoj-webu-a-aplikaci";
 const CANONICAL = `${SITE_URL}/sluzby/${SLUG}`;
 const NAME = "Vývoj webů a aplikací na míru";
 const TITLE = "Vývoj webů a aplikací na míru | Spring Boot, Next.js, AWS – CheapApps";
-const DESCRIPTION = "Weby, webové aplikace a software na míru: Next.js, React, Angular, backend v Java Spring Boot, hosting na AWS. Mělnicko, Štětí, Roudnice, Praha.";
+const DESCRIPTION = "Weby a aplikace na míru: Next.js, React, Java Spring Boot, AWS. Web od 15 000 Kč včetně domény, hostingu na první rok a podpory. Štětí, Mělnicko, Praha.";
 const H1 = "Vývoj webů a aplikací na míru";
 const EYEBROW = "Služby CheapApps";
-const ANSWER = "Vyvíjíme weby, webové aplikace a software na míru. Frontend stavíme v Reactu, Next.js nebo Angularu, backend primárně v Javě (Spring Boot), hosting a cloud řešíme na AWS. Jednoduchý prezentační web zvládneme do týdne, složitější aplikaci v řádu týdnů, větší projekty v řádu měsíců. Kalkulaci připravíme nezávazně a zdarma.";
+const ANSWER = "Vyvíjíme weby, webové aplikace a software na míru. Frontend stavíme v Reactu, Next.js nebo Angularu, backend primárně v Javě (Spring Boot), hosting a cloud řešíme na AWS. Jednoduchý prezentační web zvládneme do týdne, složitější aplikaci v řádu týdnů, větší projekty v řádu měsíců. Web začíná na 15 000 Kč včetně domény, hostingu na první rok a podpory, cena aplikací závisí na zadání a rozsahu (nejsem plátce DPH). Kalkulaci připravíme nezávazně a zdarma.";
 const SERVICE_TYPE = "Vývoj webů a webových aplikací na míru";
 const SERVICE_DESCRIPTION = "Vývoj webů, webových a mobilních aplikací a softwaru na míru. Frontend v Reactu, Next.js a Angularu, backend primárně v Java Spring Boot, hosting a cloudové služby na AWS.";
 const DELIVER_TITLE = "Co dodáváme";
 const AUDIENCE_TITLE = "Pro koho to je";
 const EXTRA_KIND: "portfolio" | "portfolio_seo" | "ai_prices" | "workshop" | "none" = "portfolio";
+
+const PRICE_NOTE = "Web od 15 000 Kč včetně domény a hostingu na první rok a podpory. Aplikace a software na míru: cena podle zadání a rozsahu, kalkulace zdarma. Nejsem plátce DPH.";
 
 const EMAIL = "info@cheapps.cz";
 const PHONE_DISPLAY = "+420 732 579 117";
@@ -41,13 +43,13 @@ type Deliver = { title: string; text: string; price: string | null };
 const DELIVER: Deliver[] = [
   {
     "title": "Weby a webové aplikace",
-    "text": "Moderní, rychlé a bezpečné weby a webové aplikace postavené na nejnovějších technologiích (React, Next.js, Angular).",
-    "price": null
+    "text": "Moderní, rychlé a bezpečné weby a webové aplikace postavené na nejnovějších technologiích (React, Next.js, Angular). Cena webu zahrnuje doménu a hosting na první rok a podporu.",
+    "price": "od 15 000 Kč"
   },
   {
     "title": "Software na míru",
     "text": "Software přesně pro vaše potřeby: webové aplikace, firemní systémy a softwarová řešení pro malé i střední firmy.",
-    "price": null
+    "price": "na dotaz"
   },
   {
     "title": "Backend a data",
@@ -62,7 +64,7 @@ const DELIVER: Deliver[] = [
   {
     "title": "Mobilní aplikace",
     "text": "Nativní i cross-platform mobilní aplikace pro iOS a Android. Intuitivní UX a výkon na prvním místě.",
-    "price": null
+    "price": "na dotaz"
   },
   {
     "title": "IT consulting, návrh a UX",
@@ -113,7 +115,7 @@ type Faq = { q: string; a: string };
 const FAQ: Faq[] = [
   {
     "q": "Kolik stojí vývoj webové aplikace nebo webu na míru?",
-    "a": "Cena závisí na rozsahu a složitosti projektu. Jednoduchý prezentační web začíná od jednotek tisíc korun, komplexní webová aplikace pak od desítek tisíc. Vždy připravíme nezávaznou kalkulaci zdarma. Naším cílem jsou cenově přívětivá řešení bez kompromisů v kvalitě."
+    "a": "Web začíná od 15 000 Kč včetně domény a hostingu na první rok a podpory. Cena aplikací a softwaru na míru závisí na zadání a rozsahu, proto ji stanovíme po úvodní konzultaci a připravíme nezávaznou kalkulaci zdarma. Nejsem plátce DPH."
   },
   {
     "q": "Jak dlouho trvá vývoj mobilní nebo webové aplikace?",
@@ -139,13 +141,17 @@ const FAQ: Faq[] = [
 
 // Co musí Petr doplnit nebo schválit před zveřejněním (zobrazí se jen v DRAFT režimu).
 const TODOS: string[] = [
-  "Orientační ceník jednotlivých typů projektů (web, e-shop, aplikace). Na webu je jen „jednoduchý prezentační web začíná od jednotek tisíc korun, komplexní webová aplikace od desítek tisíc“.",
   "Případně další reference a kontakty na spokojené klienty (zatím jen tři projekty, jak jsou uvedeny na úvodní stránce)."
 ];
 
 // Ceny schválené Petrem (použito jen na stránce AI pro firmy).
 type OfferPrice = { name: string; price?: number; min?: number; max?: number };
-const OFFERS: OfferPrice[] = [];
+const OFFERS: OfferPrice[] = [
+  {
+    "name": "Web včetně domény a hostingu na první rok a podpory",
+    "min": 15000
+  }
+];
 
 // Reference přesně tak, jak už jsou na úvodní stránce (src/components/Portfolio.tsx).
 const PROJECTS = [
@@ -335,11 +341,7 @@ export default function ServicePage() {
               ))}
             </div>
 
-            {EXTRA_KIND === "ai_prices" && (
-              <p className={styles.note}>
-                Nejsem plátce DPH. Provoz nástrojů účtuji zvlášť a vždy ho předem vyčíslím.
-              </p>
-            )}
+            <p className={styles.note}>{PRICE_NOTE}</p>
           </div>
         </section>
 
@@ -473,7 +475,7 @@ export default function ServicePage() {
             <strong style={{ color: "#fff" }}>CheapApps</strong> · <a href="/">Úvodní stránka</a> · <a href="/#services">Služby</a> · <a href="/#contact">Kontakt</a>
           </p>
           <p>Provozovatel: Petr Kupka · IČO: 17989027 · Sídlo: Družstevní 523, 411 08 Štětí · Nejsem plátce DPH · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></p>
-          <p>Mělník, Štětí, Roudnice nad Labem, Praha</p>
+          <p>Štětí, Mělník, Roudnice nad Labem, Praha</p>
         </div>
       </footer>
     </div>
