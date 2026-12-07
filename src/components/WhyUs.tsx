@@ -76,7 +76,7 @@ export default function WhyUs({ t }: WhyUsProps) {
               {/* Locations badge */}
               <div className="mt-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs text-white/80">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent-400" />
-                Mělník · Štětí · Roudnice · Praha
+                Štětí · Mělník · Roudnice · Praha
               </div>
             </div>
           </div>

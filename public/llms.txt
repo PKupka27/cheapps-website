@@ -1,17 +1,23 @@
 # CheapApps
 
-> CheapApps (Petr Kupka) je lokální firma na vývoj softwaru z Mělnicka. Vyvíjíme weby a aplikace na míru, modernizujeme systémy, integrujeme AI do firemních procesů a učíme programování a práci s AI. Působíme osobně v okolí Mělníka, Štětí, Roudnice nad Labem a Prahy, na dálku po celé ČR.
+> CheapApps (Petr Kupka) je lokální firma na vývoj softwaru se sídlem ve Štětí, působící na Mělnicku a v okolí. Petr Kupka má 12 let praxe ve vývoji softwaru. Vyvíjíme weby a aplikace na míru, modernizujeme systémy, integrujeme AI do firemních procesů a učíme programování a práci s AI. Působíme osobně v okolí Mělníka, Štětí, Roudnice nad Labem a Prahy, na dálku po celé ČR.
 
-Web je dvojjazyčný (česky a anglicky). Anglická verze je na adrese https://cheapps.cz/?lang=en.
+Web je dvojjazyčný (česky a anglicky). Anglická verze úvodní stránky je na adrese https://cheapps.cz/?lang=en. Stránky služeb a workshopu jsou zatím jen česky.
 
 ## Veřejné stránky
 
 - [CheapApps – úvodní stránka (česky)](https://cheapps.cz/): přehled služeb, realizované projekty, vzdělávání, časté dotazy a kontakt
 - [CheapApps – homepage (English)](https://cheapps.cz/?lang=en): the same content in English
+- [AI do práce – workshopy Petra Kupky](https://cheapps.cz/ai): půldenní workshop AI v každodenní práci pro malé firmy a školy; firmy 14 900 Kč (úvodní cena 9 900 Kč pro prvních 5 firem), sborovna 12 900 Kč, balíček 2 × 4 h 19 900 Kč; pilotní workshopy zdarma (3 místa, nejvýše 2 pro školy) do 31. 1. 2027
+- [AI pro firmy](https://cheapps.cz/sluzby/ai-pro-firmy): AI audit 4 900 Kč, automatizace procesu 8 000–20 000 Kč, chatbot nad firemními podklady 15 000–30 000 Kč
+- [Vývoj webů a aplikací na míru](https://cheapps.cz/sluzby/vyvoj-webu-a-aplikaci): web od 15 000 Kč včetně domény, hostingu na první rok a podpory; cena aplikací podle zadání a rozsahu (na dotaz)
+- [GEO a AEO optimalizace](https://cheapps.cz/sluzby/geo-aeo-optimalizace): příprava webu na AI vyhledávání; cena podle toho, jak je web postavený (na dotaz)
+- [Kurzy programování a AI](https://cheapps.cz/sluzby/kurzy-programovani-a-ai): kurzy pro školy, firmy i jednotlivce; ceny na dotaz, termíny dle domluvy
+- [Modernizace a migrace systémů a webů](https://cheapps.cz/sluzby/modernizace-systemu): včetně převodu WordPressu do Next.js; cena podle toho, jak je systém postavený (na dotaz)
 
 ## Služby
 
-- Webový software a aplikace: weby a webové aplikace v Reactu, Next.js a Angularu, backend primárně v Javě (Spring Boot), hosting a cloud na AWS (S3, SES, Amplify)
+- Webový software a aplikace (web od 15 000 Kč včetně domény a hostingu na první rok a podpory, aplikace na dotaz): weby a webové aplikace v Reactu, Next.js a Angularu, backend primárně v Javě (Spring Boot), hosting a cloud na AWS (S3, SES, Amplify)
 - Modernizace softwaru a systémů: převod zastaralých webů a aplikací na moderní technologie, včetně převodu WordPressu do Next.js / Reactu
 - Integrace AI: chatboti, automatizace, analýza dat, doporučovací systémy (např. ChatGPT API, Google Gemini, Mistral)
 - Optimalizace pro AI vyhledávání (GEO + AEO): příprava obsahu pro Google AI Overviews, ChatGPT, Perplexity

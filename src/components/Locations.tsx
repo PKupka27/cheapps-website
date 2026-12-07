@@ -56,7 +56,7 @@ export default function Locations({ t }: LocationsProps) {
           <div className="text-center">
             <IconMapPin className="w-10 h-10 text-brand-400 mx-auto mb-3" />
             <p className="text-brand-600 font-semibold">Střední Čechy & Praha</p>
-            <p className="text-sm text-brand-400 mt-1">Mělník · Štětí · Roudnice nad Labem · Praha</p>
+            <p className="text-sm text-brand-400 mt-1">Štětí · Mělník · Roudnice nad Labem · Praha</p>
           </div>
           {/* Decorative dots */}
           <div className="absolute top-8 left-1/4 w-3 h-3 rounded-full bg-brand-500 shadow-lg shadow-brand-500/50" />
