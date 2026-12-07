@@ -10,7 +10,7 @@ export default function Hero({ t, locale }: HeroProps) {
 
   const stats = [
     { value: "20+", label: locale === "cs" ? "projektů" : "projects" },
-    { value: "10+", label: locale === "cs" ? "let praxe" : "years XP" },
+    { value: "12", label: locale === "cs" ? "let praxe" : "years XP" },
   ];
 
   return (

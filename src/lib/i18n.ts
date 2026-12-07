@@ -132,11 +132,11 @@ export const translations = {
       items: [
         {
           city: "Mělník",
-          desc: "Hlavní sídlo. Vývoj softwaru, schůzky, workshopy a osobní konzultace.",
+          desc: "Vývoj softwaru, schůzky, workshopy a osobní konzultace.",
         },
         {
           city: "Štětí",
-          desc: "Kurzy a vzdělávací programy pro místní školy a firmy.",
+          desc: "Hlavní sídlo. Vývoj softwaru, kurzy a vzdělávací programy pro místní školy a firmy.",
         },
         {
           city: "Roudnice nad Labem",
@@ -203,7 +203,7 @@ export const translations = {
         },
         {
           q: "Hledám firmu na vývoj softwaru v Mělníku – co nabízíte?",
-          a: "CheapApps je lokální firma zaměřená na vývoj softwaru a aplikací se sídlem v Mělníku. Navrhujeme a vyvíjíme software na míru: webové aplikace, mobilní aplikace, firemní systémy a softwarová řešení pro malé i střední firmy. Pracujeme osobně v okolí Mělníka, Štětí, Roudnice nad Labem i vzdáleně po celé ČR. Kontaktujte nás pro bezplatnou konzultaci.",
+          a: "CheapApps je lokální firma zaměřená na vývoj softwaru a aplikací se sídlem ve Štětí, která působí především na Mělnicku. Navrhujeme a vyvíjíme software na míru: webové aplikace, mobilní aplikace, firemní systémy a softwarová řešení pro malé i střední firmy. Pracujeme osobně v okolí Mělníka, Štětí, Roudnice nad Labem i vzdáleně po celé ČR. Kontaktujte nás pro bezplatnou konzultaci.",
         },
       ],
     },
@@ -297,7 +297,7 @@ export const translations = {
       items: [
         {
           title: "Local presence",
-          desc: "We're based in Melnik (Mělník), Central Bohemia, with reach to Štětí, Roudnice nad Labem, and Prague. Personal approach and fast response time.",
+          desc: "We're based in Štětí, Central Bohemia, and serve the Mělník area, Roudnice nad Labem, and Prague. Personal approach and fast response time.",
         },
         {
           title: "Affordable pricing",
@@ -355,11 +355,11 @@ export const translations = {
       items: [
         {
           city: "Mělník",
-          desc: "Main office. Meetings, workshops, and personal consultations.",
+          desc: "Software development, meetings, workshops, and personal consultations.",
         },
         {
           city: "Štětí",
-          desc: "Courses and educational programs for local schools and companies.",
+          desc: "Main office. Software development, courses, and educational programs for local schools and companies.",
         },
         {
           city: "Roudnice nad Labem",
@@ -426,7 +426,7 @@ export const translations = {
         },
         {
           q: "I'm looking for an app or software developer in Melnik — what does CheapApps offer?",
-          a: "CheapApps is a software and application development studio based in Melnik (Mělník), Czech Republic. We build custom web applications, mobile apps, and business software for companies and individuals in Melnik, Štětí, Roudnice nad Labem, Prague, and across Central Bohemia. We work both in person and remotely. Contact us for a free consultation.",
+          a: "CheapApps is a software and application development studio based in Štětí, Czech Republic, serving the Melnik (Mělník) area. We build custom web applications, mobile apps, and business software for companies and individuals in Melnik, Štětí, Roudnice nad Labem, Prague, and across Central Bohemia. We work both in person and remotely. Contact us for a free consultation.",
         },
       ],
     },

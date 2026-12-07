@@ -145,8 +145,7 @@ export default async function Home({ searchParams }: Props) {
         logo: `${SITE_URL}/logo.png`,
         email: "info@cheapps.cz",
         telephone: "+420732579117",
-        priceRange: "Kč",
-        openingHours: "Mo-Fr 09:00-18:00",
+        priceRange: "od 4 900 Kč",
         parentOrganization: { "@id": `${SITE_URL}/#organization` },
         address: {
           "@type": "PostalAddress",
@@ -205,7 +204,7 @@ export default async function Home({ searchParams }: Props) {
         <Locations t={t} />
         <Contact t={t} locale={locale} />
       </main>
-      <Footer t={t} />
+      <Footer t={t} locale={locale} />
     </>
   );
 }

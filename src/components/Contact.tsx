@@ -101,9 +101,9 @@ export default function Contact({ t, locale }: ContactProps) {
 
             <div className="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-white">
               <div className="text-lg font-bold mb-2">CheapApps</div>
-              <div className="text-brand-200 text-sm mb-4">Mělník, Czech Republic</div>
+              <div className="text-brand-200 text-sm mb-4">Štětí, Czech Republic</div>
               <div className="text-sm text-brand-100 leading-relaxed">
-                Mělník · Štětí<br />Roudnice nad Labem · Praha
+                Štětí · Mělník<br />Roudnice nad Labem · Praha
               </div>
             </div>
           </div>
